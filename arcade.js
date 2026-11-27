@@ -6,16 +6,19 @@ const controls={
  race:[["left","right"],[["a","d"],["arrowleft","arrowright"]]],
  relay:[["left","up","right"],[["a","w","d"],["arrowleft","arrowup","arrowright"]]],
  party:[["react"],[["a"],["l"]]],
+ pulse:[["jump"],[["space"]]],
+ stack:[["drop"],[["space"]]],
+ prism:[["left","right"],[["a","d"]]],
  dpad:[["up","left","down","right"],[["w","a","s","d"],["arrowup","arrowleft","arrowdown","arrowright"]]]
 };
-const keyboard=new Set(),pointers=new Map();
+const keyboard=new Set(),pointers=new Map(),tapKeys=new Set();
 let mode="",running=false,raf=0,last=0,state={},extra=null,gem=null,opener=null,previousOverflow="";
 const classicBoard={left:240,top:60,size:140};
 const fourBoard={left:205,top:63,size:70};
 const turnBased=()=>mode==="classic"||mode==="four"||mode==="gems";
-function held(key){return keyboard.has(key)||[...pointers.values()].some(p=>p.key===key)}
+function held(key){return keyboard.has(key)||tapKeys.has(key)||[...pointers.values()].some(p=>p.key===key)}
 function resetInputs(){
- keyboard.clear();pointers.clear();touch.querySelectorAll(".is-pressed").forEach(b=>b.classList.remove("is-pressed"));
+ keyboard.clear();pointers.clear();tapKeys.clear();touch.querySelectorAll(".is-pressed").forEach(b=>b.classList.remove("is-pressed"));
 }
 function release(id){
  const p=pointers.get(id);
@@ -24,26 +27,27 @@ function release(id){
  if(![...pointers.values()].some(x=>x.button===p.button))p.button.classList.remove("is-pressed");
 }
 function renderControls(){
- touch.replaceChildren();touch.hidden=turnBased();status.hidden=false;
+ touch.replaceChildren();touch.hidden=turnBased();touch.classList.toggle("touch-solo",["pulse","stack","prism"].includes(mode));status.hidden=false;
  status.setAttribute("aria-live",turnBased()||mode==="party"?"polite":"off");
  if(turnBased())return;
  const [dirs,players]=controls[mode]||controls.dpad;
  players.forEach((keys,i)=>{
   const group=document.createElement("div"),name=document.createElement("strong"),pad=document.createElement("div");
-  name.textContent="Player "+(i+1);group.className="touch-player";pad.className="touch-pad"+(dirs.length===4?"":" touch-row");
+  name.textContent=players.length===1?"Solo":"Player "+(i+1);group.className="touch-player";pad.className="touch-pad"+(dirs.length===4?"":" touch-row");
   keys.forEach((key,j)=>{
    const b=document.createElement("button"),dir=dirs[j],word=mode==="relay"&&dir==="up"?"jump":dir;
    b.type="button";b.dataset.direction=dir;
-   if(word==="jump"||word==="react")b.textContent=word==="jump"?"Jump":"React";else b.classList.add("direction-icon");
+   if(["jump","react","drop"].includes(word))b.textContent=word.charAt(0).toUpperCase()+word.slice(1);else b.classList.add("direction-icon");
    b.setAttribute("aria-label",name.textContent+" "+word);
    b.addEventListener("pointerdown",e=>{
     if(e.button!==0||!running)return;
     e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}
-    pointers.set(e.pointerId,{key,button:b});b.classList.add("is-pressed");
+    pointers.set(e.pointerId,{key,button:b});if(key==="space"||mode==="prism")tapKeys.add(key);b.classList.add("is-pressed");
     if(mode==="party")react(i+1);
    });
    for(const event of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(event,e=>release(e.pointerId));
    if(dir==="react")b.addEventListener("click",e=>{if(e.detail===0)react(i+1)});
+   if(key==="space"||mode==="prism")b.addEventListener("click",e=>{if(e.detail===0)tapKeys.add(key)});
    pad.append(b);
   });
   group.append(name,pad);touch.append(group);
@@ -71,17 +75,18 @@ window.addEventListener("blur",resetInputs);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){resetInputs();last=0}});
 document.addEventListener("keydown",e=>{
  if(!running||!modal.open)return;
- const k=e.key.toLowerCase();
+ const k=e.key===" "?"space":e.key.toLowerCase();
  if(mode==="gems")return;
- if(k.startsWith("arrow"))e.preventDefault();
+ if(k.startsWith("arrow")||k==="space"&&["pulse","stack","prism"].includes(mode))e.preventDefault();
+ if(!e.repeat&&["pulse","stack"].includes(mode)&&["space","w","arrowup"].includes(k))tapKeys.add(k);
  if(mode==="party"){if(!e.repeat&&(k==="a"||k==="l"))react(k==="a"?1:2);return}
  if(turnBased()){
   if(!e.repeat&&/^[1-9]$/.test(k)){if(mode==="classic")playSquare(+k-1);else if(+k<8)dropToken(+k-1)}
   return;
  }
- if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k))keyboard.add(k);
+ if(["space","w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k))keyboard.add(k);
 });
-document.addEventListener("keyup",e=>keyboard.delete(e.key.toLowerCase()));
+document.addEventListener("keyup",e=>keyboard.delete(e.key===" "?"space":e.key.toLowerCase()));
 canvas.addEventListener("click",e=>{
  if(!modal.open||!turnBased())return;
  const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*900/rect.width,y=(e.clientY-rect.top)*506/rect.height;
@@ -106,6 +111,8 @@ function resetGame(){
  if(mode==="relay"||mode==="hockey")extra=window.ExtraGames.create(mode,ctx);
  if(mode==="photon")extra=window.PhotonTrails.create(ctx);
  if(mode==="comet")extra=window.CometCouriers.create(ctx);
+ if(mode==="pulse")extra=window.PulseRunner.create(ctx);
+ if(mode==="stack"||mode==="prism")extra=window.SoloGames.create(mode,ctx);
  if(mode==="gems")gem=window.GemMatch.create($("gem-board"),()=>{if(gem)announce()});
  announce();if(!gem)draw();
  if(!turnBased())raf=requestAnimationFrame(loop);
@@ -137,7 +144,7 @@ function loop(t){
  if(!running||!modal.open)return;
  const d=last?Math.min(Math.max((t-last)/16.6667,0),2):1;last=t;
  if(extra){extra.update(d,held);extra.draw()}else{update(d);draw()}
- announce();if(!(state.over||extra?.state.won||extra?.state.winner||extra?.state.win||(mode==="comet"&&extra?.state.result)))raf=requestAnimationFrame(loop);
+ tapKeys.clear();announce();if(!(state.over||extra?.state.won||extra?.state.winner||extra?.state.win||extra?.state.over||(mode==="comet"&&extra?.state.result)))raf=requestAnimationFrame(loop);
 }
 const cap=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 const players=[["w","a","s","d"],["arrowup","arrowleft","arrowdown","arrowright"]];

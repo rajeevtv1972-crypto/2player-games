@@ -190,3 +190,11 @@ body{background:radial-gradient(ellipse at 76% 4%,#382064 0,transparent 47rem),r
 @media(max-width:650px){.game-tag{font-size:9px;top:5px;left:5px;padding:3px 5px}.hero-copy>p:not(.eyebrow){font-size:14px}}
 @media(orientation:landscape) and (max-height:560px){.gem-grid{width:min(100%,max(212px,calc((100dvh - 150px) * 1.16)))}}
 @media(forced-colors:active){.hero-copy h1 em{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText}}
+
+.filter-pill[data-filter="Solo"]:not([aria-pressed="true"]){color:#9dfff1;border-color:#57b5be}
+.touch-controls.touch-solo{grid-template-columns:1fr;width:min(430px,100%);margin-inline:auto}
+.touch-solo .touch-player{background:linear-gradient(140deg,#242855,#2e1d4d)}
+.touch-solo .touch-player strong{color:#a6fff2}
+.touch-solo .touch-pad.touch-row{width:min(100%,245px)}
+.touch-solo .touch-pad button{min-height:48px}
+@media (orientation:landscape) and (max-height:560px){.touch-solo .touch-pad.touch-row{width:100%}.touch-solo .touch-pad button{min-height:42px}}
