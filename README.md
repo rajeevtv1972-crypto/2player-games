@@ -1,41 +1,24 @@
-# PlayTogether — 2 Player Games
+# PlayTogether
 
-A Poki-inspired two-player game discovery page with an original PlayTogether brand, responsive catalogue, category filters, search, feature shelves, SEO guide content, FAQs, and in-page local mini-game demos.
+An original, no-install browser arcade for two people sharing one device. The catalogue launches the actual named game on the same page. The site is not an affiliate of any external game portal and does not embed its games or artwork.
 
-## Page structure
+- **Versus:** Neon Air Hockey, Drift District, Orbit Sumo, Neon Paddle and Green Light Duel.
+- **Co-op:** Rooftop Relay and Crystal Crew.
+- **Turn-based:** Drop Four and Tic Tac Toe.
+- Shared keyboard or simultaneous touch controls. Board games also support tapping the board.
+- Original SVG game covers, canvas graphics, and a responsive portrait/landscape player.
 
-- Sticky header with search and responsive category navigation.
-- “Popular this week” horizontal game shelf.
-- Dedicated “2 Player Games” heading and featured game selection.
-- Category chips for action, co-op, platform, sports, racing, arcade, classics, and party games.
-- Responsive game catalogue with search and show-more behavior.
-- Editorial sections for co-op games, versus games, game genres, win mechanics, and FAQs.
-- Modal game player that runs the local mini-game prototypes in the same page.
+## Local development
 
-## Important note about the catalogue
+Start the static server in the repository root:
 
-Game titles are used as catalogue labels to make the discovery page familiar. The game window launches original, lightweight genre-based prototypes from this repository; it does **not** reproduce or redistribute the commercial Poki games themselves. The design, typography, cards, and decorative artwork are independently implemented, and the project is not affiliated with Poki.
-
-## Run locally
-
-Open `index.html` in a modern browser, or start a server:
-
-```bash
+```sh
 python -m http.server 8000
 ```
 
-Then open [http://localhost:8000](http://localhost:8000).
+Open <http://localhost:8000>. There are no external dependencies at runtime. Cloudflare Pages serves the repository root, with no build command, from `main`.
 
-## Cloudflare Pages deployment
-
-- Framework preset: **None**
-- Build command: leave blank
-- Build output directory: `.` (repository root)
-- Production branch: `main`
-
-The site is static HTML, CSS, and JavaScript. No build step or framework is required.
-
-## Files
-
-- `index.html` — the complete responsive page, game catalogue, filters, SEO content, and local canvas mini-game player.
-- `README.md` — project notes and deployment instructions.
+- `index.html` / `arcade.css`: arcade and responsive player.
+- `catalog.js`: game list, genre filtering and search.
+- `arcade.js` / `extra-games.js`: keyboard and touch input, canvas games, restarts and game rules.
+- `assets/`: independently drawn covers and site icon.

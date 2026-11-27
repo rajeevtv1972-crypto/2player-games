@@ -1,297 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#83ffe7">
-<meta name="description" content="Play free two-player browser games together. Discover local multiplayer, co-op, action, sports, racing and classic games.">
-<title>2 Player Games — Play Together Online | PlayTogether</title>
-<style>:root{--ink:#25272a;--muted:#747a80;--line:#e8ebed;--green:#00a86b;--page:#f7f8f8;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:118px}body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}
-.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px;padding:0 max(22px,calc((100% - 1400px)/2));position:sticky;top:0;z-index:20}
-.brand{display:flex;align-items:center;gap:9px;font-weight:950;font-size:22px;letter-spacing:-1.1px;white-space:nowrap;color:#202124;text-decoration:none}.brand-mark{width:36px;height:36px;border-radius:12px;background:#00a86b;color:white;display:grid;place-items:center;font-size:17px;letter-spacing:-1px;box-shadow:inset 0 -3px #008f5b}.brand span:last-child span{color:var(--green)}
-.search{position:relative;flex:1;max-width:600px;margin:0 auto}.search-icon{position:absolute;left:17px;top:9px;font-size:21px;color:#747980;pointer-events:none}.search input{width:100%;height:44px;border:1px solid #e2e5e7;background:#f4f6f6;border-radius:13px;padding:0 18px 0 46px;outline:none;font-size:14px}.search input:focus{border-color:var(--green);background:white;box-shadow:0 0 0 3px #00a86b18}.header-right{display:flex;gap:14px;align-items:center;color:#62686d;font-size:13px;font-weight:800}.header-right a{color:inherit;text-decoration:none}
-.site-cats{display:flex;align-items:center;gap:4px;overflow:auto;white-space:nowrap;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line);padding:0 max(22px,calc((100% - 1400px)/2));position:sticky;top:70px;z-index:15}.site-cats::-webkit-scrollbar{display:none}.site-cats a{color:#5e6469;text-decoration:none;padding:15px 11px 14px;font-size:12px;font-weight:750;border-bottom:3px solid transparent}.site-cats a:first-child,.site-cats a:hover{color:#008b5a;border-bottom-color:#00a86b}
-.wrap{max-width:1400px;margin:0 auto;padding:22px 22px 58px}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:10px 0 14px}.section-title h2{font-size:22px;letter-spacing:-.65px;margin:0}.section-title p{font-size:13px;color:var(--muted);margin:5px 0 0}.tiny-link{border:0;background:none;color:#008d5c;font-size:12px;font-weight:850}
-.popular-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:11px;overflow-x:auto;padding:2px 1px 13px;scrollbar-width:thin}.game-card{display:block;min-width:0;border:0;background:none;padding:0;text-align:left;color:inherit;cursor:pointer;position:relative;transition:transform .16s}.game-card:hover{transform:translateY(-4px)}.popular-strip .game-card{min-width:92px}.game-art{height:auto;aspect-ratio:1.08;border-radius:15px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 2px 0 #00000008}.game-art:before{content:"";position:absolute;width:80%;aspect-ratio:1;border:2px solid #ffffff42;border-radius:42% 58% 64% 36% / 40% 38% 62% 60%;right:-22%;top:-36%;transform:rotate(28deg);z-index:-1}.game-art:after{content:"";position:absolute;width:52%;aspect-ratio:1;left:-20%;bottom:-30%;border-radius:50%;background:#ffffff1c;z-index:-1}.game-emoji{font-size:clamp(35px,3.1vw,56px);filter:drop-shadow(0 8px 4px #0002);transition:transform .2s}.game-card:hover .game-emoji{transform:scale(1.12) rotate(-5deg)}.game-name{display:block;font-size:12px;font-weight:850;line-height:1.3;margin:8px 2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.popular-strip .game-name{font-size:11px}
-.page-heading{margin:28px 0 13px}.page-heading h1{font-size:clamp(29px,3vw,38px);letter-spacing:-1.4px;margin:0 0 7px}.page-heading p{font-size:14px;color:#666d72;margin:0;line-height:1.55}
-.featured-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;margin:17px 0 20px}.featured-grid .game-card .game-art{border-radius:17px;aspect-ratio:1}.featured-grid .game-name{font-size:12px}
-.genre-shortcuts{display:flex;gap:8px;overflow:auto;padding:4px 0 20px;scrollbar-width:none}.genre-shortcuts::-webkit-scrollbar{display:none}.filter-pill{border:1px solid #e3e7e8;background:#fff;color:#596167;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:800;white-space:nowrap}.filter-pill:hover,.filter-pill.active{background:#202124;color:#fff;border-color:#202124}
-.catalog-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:6px 0 15px}.catalog-heading h2{font-size:22px;letter-spacing:-.6px;margin:0}.catalog-heading p{font-size:13px;color:var(--muted);margin:5px 0 0}.count{font-size:12px;color:var(--muted);font-weight:800;white-space:nowrap}
-.game-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:19px 13px}.game-grid .game-art{aspect-ratio:1.1;border-radius:16px}.game-grid .game-name{font-size:12px}.game-meta{font-size:10px;color:var(--muted);display:block;margin:3px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.empty{display:none;grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 10px}.load-more{display:block;margin:25px auto 0;background:#202124;color:white;border:0;border-radius:11px;padding:12px 23px;font-size:13px;font-weight:850}.load-more:hover{background:#3b4144}
-.content-area{max-width:1040px;margin:54px auto 0;border-top:1px solid var(--line);padding-top:30px}.content-area h2{font-size:24px;letter-spacing:-.6px;margin:33px 0 10px}.content-area h3{font-size:18px;margin:24px 0 8px}.content-area p{font-size:14px;line-height:1.8;color:#555d62;margin:8px 0}.content-area ul{padding-left:22px;color:#51595e;font-size:14px;line-height:1.9}.popular-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:18px 0}.popular-five .game-art{border-radius:14px}.popular-five strong{display:block;font-size:12px;margin:8px 2px}.info-table{width:100%;border-collapse:collapse;margin:14px 0 28px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.info-table th,.info-table td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6;vertical-align:top}.info-table th{background:#f1f5f3;font-weight:850}.info-table td:first-child{font-weight:850;white-space:nowrap}.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:9px 0}.faq summary{cursor:pointer;font-weight:850;font-size:14px}.faq details p{margin:9px 0 0}.footer{background:#fff;border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);font-size:12px}.footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer strong{color:#34383c}.footer a{color:#626970;text-decoration:none;margin-right:14px}
-.game-modal{position:fixed;inset:0;z-index:50;background:#10151edb;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}.game-modal.open{display:flex}.game-window{width:min(940px,100%);max-height:95vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 25px 90px #0005}.game-top{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}.game-top h2{font-size:19px;margin:0}.game-top p{font-size:12px;color:var(--muted);margin:3px 0 0}.game-top .close{margin-left:auto;border:0;border-radius:12px;width:40px;height:40px;background:#f0f1f2;font-size:23px;cursor:pointer}.game-stage{padding:18px;background:#f4f7f7}.game-canvas{display:block;width:100%;max-height:57vh;aspect-ratio:16/9;background:#101b2d;border-radius:16px;touch-action:none}.game-instructions{text-align:center;color:#555e66;font-size:13px;line-height:1.6;padding:0 10px 12px}.game-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 20px 20px}.game-actions button,.touch-controls button{border:0;border-radius:12px;padding:11px 16px;background:#00a86b;color:white;font-weight:800;cursor:pointer}.game-actions button.secondary{background:#edf0f1;color:#25292c}.touch-controls{display:none;justify-content:center;gap:18px;padding:0 20px 16px}.touch-controls button{min-width:44px;min-height:44px;padding:8px;touch-action:none;user-select:none}.touch-controls[hidden]{display:none!important}.touch-player{display:grid;justify-items:center;gap:5px;min-width:0}.touch-player strong{font-size:12px;color:#146781}.touch-player:nth-child(2) strong{color:#a42e6b}.touch-pad{display:grid;grid-template-columns:repeat(3,44px);gap:3px;justify-content:center}.touch-pad button[data-direction="up"]{grid-column:2}.touch-pad button[data-direction="left"]{grid-row:2;grid-column:1}.touch-pad button[data-direction="down"]{grid-row:2;grid-column:2}.touch-pad button[data-direction="right"]{grid-row:2;grid-column:3}.touch-pad.touch-row{display:flex}.touch-pad button.is-pressed{background:#006941;outline:2px solid #69e5b2;outline-offset:-4px}.touch-pad.touch-row button[data-direction="react"]{padding-inline:12px}.party-status{margin:0 0 8px;text-align:center;font-size:13px;font-weight:800;color:#202832}.party-status[hidden]{display:none}@media(any-pointer:coarse){.touch-controls{display:flex}}
-@media(max-width:1150px){.game-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.featured-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.popular-strip{grid-template-columns:repeat(12,92px)}}
-@media(max-width:850px){.topbar{padding:0 15px;gap:14px}.header-right{display:none}.site-cats{padding:0 9px}.wrap{padding:18px 15px 45px}.game-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.popular-strip{grid-template-columns:repeat(12,88px)}.content-area{margin-top:42px}}
-@media(max-width:600px){.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:9px 12px;gap:10px}.brand{font-size:20px}.brand-mark{width:33px;height:33px}.search{order:3;flex-basis:100%;max-width:none}.search input{height:40px}.site-cats{top:0;position:relative}.site-cats a{padding:12px 9px 10px;font-size:11px}.wrap{padding:14px 12px 38px}.page-heading{margin:20px 0 9px}.page-heading h1{font-size:29px}.featured-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.featured-grid .game-name{font-size:10px}.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 9px}.game-grid .game-name{font-size:11px}.game-grid .game-art{border-radius:12px}.popular-five{grid-template-columns:repeat(3,minmax(0,1fr))}.info-table td:first-child{white-space:normal}.content-area h2{font-size:21px}.game-modal{padding:7px}.game-window{border-radius:15px}.game-stage{padding:9px}.game-top{padding:12px}.touch-controls{display:flex;gap:10px;padding-inline:6px}.game-canvas{aspect-ratio:4/3}.game-instructions{font-size:12px}}
-@media(max-width:390px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.featured-grid{gap:6px}.featured-grid .game-name{font-size:9px}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111625">
+<meta name="description" content="Play free original two-player games on one device. Race, duel, team up, or play a board game with keyboard or touch.">
+<link rel="canonical" href="https://2player-games.pages.dev/">
+<link rel="icon" href="/assets/gamepad.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/arcade.css?v=2">
+<script src="/catalog.js?v=2" defer></script>
+<script src="/extra-games.js?v=2" defer></script>
+<script src="/arcade.js?v=2" defer></script>
+<title>PlayTogether | Free Two-Player Arcade Games</title>
 </head>
-<body id="top">
-<header class="topbar">
- <a class="brand" href="#top" aria-label="PlayTogether home"><span class="brand-mark">2P</span><span>play<span style="color:#00a86b">together</span></span></a>
- <label class="search"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="What are you playing today?" aria-label="Search two player games"></label>
- <div class="header-right"><a href="#catalog">Browse games</a><a href="#guide">How to play</a></div>
-</header>
-<nav class="site-cats" aria-label="Game categories">
- <a href="#catalog">2 Player Games</a><a href="#genre-action">Shooting Games</a><a href="#genre-racing">Car Games</a><a href="#genre-platform">Platform Games</a><a href="#genre-action">Action Games</a><a href="#genre-skill">Skill Games</a><a href="#genre-coop">Co-op Games</a><a href="#genre-adventure">Adventure Games</a><a href="#genre-puzzle">Puzzle Games</a><a href="#genre-sports">Sports Games</a><a href="#genre-classics">Classics</a>
-</nav>
-<main class="wrap">
- <section aria-labelledby="popular-week">
-  <div class="section-title"><div><h2 id="popular-week">Popular this week</h2><p>Discover the games people are playing right now.</p></div><span class="count">Trending picks</span></div>
-  <div class="popular-strip" id="popular-strip"></div>
- </section>
- <section class="page-heading">
-  <h1>2 Player Games</h1>
-  <p>Two players, one screen. Choose a local multiplayer game and play together—compete head-to-head or team up for a co-op adventure.</p>
- </section>
- <section aria-label="Featured two player games"><div class="featured-grid" id="featured-grid"></div></section>
- <div class="genre-shortcuts" aria-label="Filter two player games">
-  <button class="filter-pill active" data-filter="All">All 2 player games</button>
-  <button class="filter-pill" data-filter="Action">Action & fighting</button>
-  <button class="filter-pill" data-filter="Co-op">Co-op games</button>
-  <button class="filter-pill" data-filter="Platform">Platform games</button>
-  <button class="filter-pill" data-filter="Sports">Sports games</button>
-  <button class="filter-pill" data-filter="Racing">Racing games</button>
-  <button class="filter-pill" data-filter="Arcade">Arcade & retro</button>
-  <button class="filter-pill" data-filter="Classics">Classics</button>
-  <button class="filter-pill" data-filter="Party">Party games</button>
- </div>
- <section id="catalog">
-  <div class="catalog-heading"><div><h2 id="catalog-title">All 2 player games</h2><p id="catalog-description">Find your next local multiplayer favourite.</p></div><span class="count" id="count"></span></div>
-  <div class="game-grid" id="game-grid"><p class="empty" id="empty">No games found. Try another search or category.</p></div>
-  <button class="load-more" id="load-more">Show more games</button>
- </section>
- <article class="content-area" id="guide">
-  <h2>What are 2 player games?</h2>
-  <p>Two player games are local multiplayer games designed for two people to play together on one screen. Both players share the same device and use a keyboard or touch controls to compete, cooperate, and take on the same challenges.</p>
-  <p>Many games split keyboard controls between <strong>WASD</strong> and the <strong>arrow keys</strong>, allowing both players to move at the same time. Competitive games focus on beating your opponent, while co-op games reward teamwork and communication.</p>
-  <h2>Most popular 2 player games</h2>
-  <p>Start with these community favourites from the two-player catalogue.</p>
-  <div class="popular-five" id="popular-five"></div>
-  <h2>Games to play together</h2>
-  <p>Co-op games reward teamwork. Both players share an objective, help each other through obstacles, or combine their abilities to finish a level.</p>
-  <table class="info-table"><thead><tr><th>Game</th><th>What to expect</th></tr></thead><tbody>
-   <tr><td>Double Panda</td><td>Coordinate two characters and work together to reach the end of each level.</td></tr>
-   <tr><td>Duo Survival</td><td>Solve puzzles and navigate dangerous areas with a partner.</td></tr>
-   <tr><td>Fish Eat Fish</td><td>Team up underwater, grow stronger, and avoid becoming another fish's lunch.</td></tr>
-  </tbody></table>
-  <h2>Games to play against each other</h2>
-  <p>Competitive games put both players on the same screen and turn every round into a friendly contest.</p>
-  <table class="info-table"><thead><tr><th>Game</th><th>What to expect</th></tr></thead><tbody>
-   <tr><td>Rooftop Snipers</td><td>Time your shots and jumps to knock your rival off the rooftop.</td></tr>
-   <tr><td>Basketball Stars</td><td>Use quick movement and well-timed shots to outscore the other player.</td></tr>
-   <tr><td>House of Hazards</td><td>Finish everyday tasks while your opponent triggers traps and unexpected obstacles.</td></tr>
-  </tbody></table>
-  <h2>Popular types of 2 player games</h2>
-  <h3 id="genre-action">Action and fighting</h3><p>Action and fighting games are all about timing, movement, and quick decisions. Face a friend in a one-on-one match or join forces against waves of enemies.</p><p><strong>Try:</strong> Temple of Boom, Ragdoll Hit, Rooftop Snipers 2.</p>
-  <h3 id="genre-sports">Sports</h3><p>Sports games bring football, basketball, tennis, hockey, and more to the same screen. Aim, pass, shoot, and defend while sharing the keyboard.</p><p><strong>Try:</strong> Basketball Stars, Football Legends, Tennis Masters.</p>
-  <h3 id="genre-arcade">Arcade and retro</h3><p>Arcade games keep the rules simple and the action quick. Dodge hazards, jump between platforms, and compete for the best score.</p><p><strong>Try:</strong> Poor Bunny, Tube Jumpers, Rowdy Wrestling.</p>
-  <h3 id="genre-classics">Classics</h3><p>Classic board and strategy games take turns instead of testing reflexes. Plan ahead, watch your opponent's moves, and aim for checkmate or a winning line.</p><p><strong>Try:</strong> Master Chess, Four in a Row, Snakes and Ladders.</p>
-  <h3 id="genre-racing">Racing</h3><p>Two-player racing games put drivers on the same track and challenge them to reach the finish first. Some focus on precision, while others are all about chaotic collisions.</p><p><strong>Try:</strong> Go Kart Go! Ultra!, Crazy Cars, Cyber Cars Punk Racing.</p>
-  <h3 id="genre-coop">Co-op games</h3><p>Co-op games ask both players to work toward a shared goal, from collecting items to solving platform puzzles and escaping tricky levels.</p>
-  <h3 id="genre-platform">Platform games</h3><p>Platform games mix jumping, timing, and obstacle courses. Co-ordinate jumps and find a safe route through each level.</p>
-  <h3 id="genre-skill">Skill games</h3><p>Skill-based games reward accuracy, reflexes, and careful timing. Quick rounds make them easy to pick up and replay.</p>
-  <h3 id="genre-adventure">Adventure games</h3><p>Adventure games take two players through exploration, puzzles, and challenges that are easier with a partner.</p>
-  <h3 id="genre-puzzle">Puzzle games</h3><p>Puzzle games test planning and logic. Work together or challenge a friend to solve the board first.</p>
-  <h2>How do you win a two-player game?</h2>
-  <ul><li><strong>Points:</strong> Score more points than your opponent before the round ends.</li><li><strong>Health:</strong> Avoid attacks and reduce your rival's health to zero.</li><li><strong>Finish line:</strong> Reach the goal before the other player.</li></ul>
-  <h2>Frequently asked questions</h2>
-  <div class="faq">
-   <details><summary>What are 2 player games?</summary><p>They are games made for two people to play together on one device, either in competition or in co-op mode.</p></details>
-   <details><summary>Can two players use one keyboard?</summary><p>Yes. Many local multiplayer games assign WASD to one player and the arrow keys to the other.</p></details>
-   <details><summary>Are two-player games free to play?</summary><p>The PlayTogether mini-game demos on this site are free to play in your browser.</p></details>
-   <details><summary>Can we play competitively or as a team?</summary><p>Both. Choose head-to-head games to compete or co-op games to work toward a shared objective.</p></details>
-  </div>
- </article>
-</main>
-<div class="game-modal" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-name">
- <div class="game-window"><div class="game-top"><div><h2 id="game-name">Game</h2><p id="game-subtitle">Local playable prototype · Play right here</p></div><button class="close" id="close-game" aria-label="Close game">×</button></div>
- <div class="game-stage"><canvas class="game-canvas" id="game-canvas" width="900" height="506" aria-label="Playable local mini-game"></canvas></div>
- <div class="game-instructions" id="game-instructions"></div>
- <p class="party-status" id="party-status" role="status" hidden></p>
- <div class="touch-controls" id="touch-controls" hidden></div>
- <div class="game-actions"><button id="restart-game">↻ Restart</button><button class="secondary" id="back-games">← All games</button></div>
- </div>
+<body>
+<div id="site-shell">
+  <a class="skip" href="#catalog">Skip to games</a>
+  <header class="site-header" id="top">
+    <div class="bar">
+      <a class="brand" href="#top" aria-label="PlayTogether home"><img src="/assets/gamepad.svg" alt="" width="42" height="42"><span>Play<span>Together</span><small>THE LOCAL ARCADE</small></span></a>
+      <form class="search" role="search" id="search-form"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 6 6"></path></svg><input id="search" type="search" placeholder="Find a game…" aria-label="Search games"><button type="button" id="search-clear" hidden aria-label="Clear search">×</button></form>
+      <a class="nav-link" href="#guide">How to play</a><span class="local-label"><i></i> 2 PLAYERS / 1 DEVICE</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> THE PLAYTOGETHER ARCADE</p>
+        <h1 id="headline">Grab a friend.<br><em>Pick a game.</em></h1>
+        <p>Go head-to-head or team up in original two-player games. One screen, no downloads.</p>
+        <div class="hero-actions"><a class="primary" href="#catalog">Browse games <span aria-hidden="true">↓</span></a><button class="ghost" id="random-game" type="button">Surprise me <span aria-hidden="true">✦</span></button></div>
+      </div>
+      <button class="hero-feature" id="hero-game" type="button" aria-label="Play Rooftop Relay">
+        <img src="/assets/relay.svg" alt="" width="640" height="400" fetchpriority="high">
+        <span class="feature-kicker"><span></span> FEATURED · CO-OP</span>
+        <span class="feature-caption"><span><strong>Rooftop Relay</strong><small>Jump the skyline together</small></span><span class="play-orb" aria-hidden="true"></span></span>
+      </button>
+    </section>
+    <section id="catalog" aria-labelledby="catalog-title" tabindex="-1">
+      <div class="section-heading"><div><p class="eyebrow">PICK YOUR NEXT ROUND</p><h2 id="catalog-title">All games</h2></div><span id="count" aria-live="polite"></span></div>
+      <div class="filter-bar" id="filters" aria-label="Filter games"></div>
+      <div class="game-grid" id="game-grid"></div>
+      <div id="empty" hidden><strong>No games found</strong><p>Try a different name or category.</p><button id="show-all" class="ghost" type="button">Show all games</button></div>
+    </section>
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <div><p class="eyebrow">SAME SCREEN MULTIPLAYER</p><h2 id="guide-title">Two players. One screen.</h2></div>
+      <div class="guide-grid"><article><b>01 / CHOOSE</b><p>Pick a duel, team game, or classic board game. It opens right on this page.</p></article><article><b>02 / SHARE</b><p>On a keyboard, take opposite sides. On a phone, each player gets their own on-screen controls.</p></article><article><b>03 / REMATCH</b><p>Controls are shown above the game. Restart for a rematch, or close the player to pick another game.</p></article></div>
+    </section>
+  </main>
+  <footer class="footer"><span>PlayTogether <small>Original browser arcade</small></span><a href="#top">Back to top ↑</a></footer>
 </div>
-<footer class="footer"><div class="footer-inner"><strong>PlayTogether · Play more, together.</strong><div><a href="#catalog">All games</a><a href="#guide">About two player games</a><a href="#top">Back to top ↑</a></div><span>Independent project · Not affiliated with Poki</span></div></footer>
-
-<script>
-const games=[{"name":"Stickman Battle","cat":"Action","emoji":"🥷","desc":"Stickman showdown","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Level Devil","cat":"Action","emoji":"😈","desc":"Trap-filled platforming","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Temple of Boom","cat":"Action","emoji":"💥","desc":"Two-player arcade action","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Zombie Rush","cat":"Action","emoji":"🧟","desc":"Survive the zombie rush","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Pets Park","cat":"Co-op","emoji":"🐾","desc":"Play together with cute pets","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Stick Rush","cat":"Action","emoji":"🗡️","desc":"Defend the arena","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Two Button Bounce","cat":"Arcade","emoji":"🟠","desc":"One-button timing fun","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Poor Bunny","cat":"Co-op","emoji":"🐰","desc":"Dodge traps and collect carrots","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Tennis Masters","cat":"Sports","emoji":"🎾","desc":"Fast tennis matches","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Friday Night Funkin'","cat":"Arcade","emoji":"🎤","desc":"Rhythm challenge","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"GoBattle 2","cat":"Action","emoji":"⚔️","desc":"Battle arena","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Fish Eat Fish","cat":"Co-op","emoji":"🐠","desc":"Underwater multiplayer","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Tag","cat":"Party","emoji":"🏃","desc":"Chase your friend","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Slime Laboratory","cat":"Platform","emoji":"🟢","desc":"Slime platform adventure","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Blacktop Police Chase","cat":"Racing","emoji":"🚓","desc":"High-speed pursuit","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Stickman Maze Run","cat":"Platform","emoji":"🧍","desc":"Run through tricky mazes","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Wrassling","cat":"Sports","emoji":"🤼","desc":"Wrestling chaos","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Tunnel Rush","cat":"Skill","emoji":"🌀","desc":"Dodge through a tunnel","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Football Legends","cat":"Sports","emoji":"⚽","desc":"Football showdown","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Get On Top","cat":"Action","emoji":"🤼","desc":"Push your rival down","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"TicTacToe","cat":"Classics","emoji":"⭕","desc":"A quick strategy classic","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Classic Chess","cat":"Classics","emoji":"♟️","desc":"Think ahead and checkmate","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Marble Run 3D","cat":"Racing","emoji":"🔵","desc":"Race marbles to the finish","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"PartyToons","cat":"Party","emoji":"🎉","desc":"Mini-games with friends","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Double Panda","cat":"Co-op","emoji":"🐼","desc":"Team up as two pandas","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Football Masters","cat":"Sports","emoji":"🏆","desc":"Football skills and goals","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Blumgi Paintball","cat":"Action","emoji":"🎨","desc":"Paintball showdown","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Blumgi Slime","cat":"Platform","emoji":"🟣","desc":"Bounce to the finish","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"12 Mini Battles 2","cat":"Party","emoji":"🎮","desc":"A collection of quick duels","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Stickman Climb 2","cat":"Co-op","emoji":"🧗","desc":"Climb together","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Ragdoll Hit","cat":"Action","emoji":"🥊","desc":"Physics-based fighting","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Blumgi Bounce","cat":"Arcade","emoji":"🏀","desc":"Bounce through challenges","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Basketball Stars","cat":"Sports","emoji":"🏀","desc":"One-on-one basketball","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Iron Snout","cat":"Action","emoji":"🐷","desc":"Fast-paced fighting","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Tag 2","cat":"Party","emoji":"🏃","desc":"More tag action","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Soccer 5","cat":"Sports","emoji":"⚽","desc":"Small-sided soccer","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Getaway Shootout","cat":"Action","emoji":"🚁","desc":"Chaotic escape race","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Battle Wheels","cat":"Racing","emoji":"🚘","desc":"Armoured car battles","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Double Edged","cat":"Action","emoji":"🗡️","desc":"Sword-fighting adventure","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Blumgi Castle","cat":"Action","emoji":"🏰","desc":"Castle combat","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"12 MiniBattles","cat":"Party","emoji":"🎲","desc":"Quick two-player challenges","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Fortz","cat":"Action","emoji":"🏰","desc":"Build and defend your fort","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Shady Bears","cat":"Arcade","emoji":"🐻","desc":"Bear-themed arcade game","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Cyber Cars Punk Racing","cat":"Racing","emoji":"🏎️","desc":"Futuristic car racing","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"3D Arena Racing","cat":"Racing","emoji":"🏁","desc":"Race around the arena","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Tank Stars","cat":"Action","emoji":"💣","desc":"Tank-versus-tank battles","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Crazy Cars","cat":"Racing","emoji":"🚗","desc":"Race and drift","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Thumb Fighter","cat":"Action","emoji":"👍","desc":"A tiny thumb-war brawl","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Duo Survival","cat":"Co-op","emoji":"🧩","desc":"Solve puzzles as a team","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Heart Star","cat":"Platform","emoji":"💗","desc":"Cooperative platform puzzles","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Animal Arena","cat":"Action","emoji":"🐻","desc":"Animal arena combat","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Stickman Fight Ragdoll","cat":"Action","emoji":"🧍","desc":"Ragdoll fighting","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Go Kart Go! Ultra!","cat":"Racing","emoji":"🏁","desc":"Cartoon kart racing","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Stick Fighter","cat":"Action","emoji":"🥋","desc":"Classic stick fighting","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Dyna Boy","cat":"Platform","emoji":"💎","desc":"Explore and collect","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Apple Knight: Fight","cat":"Action","emoji":"🍎","desc":"Knightly action","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Carnado Stunt Car","cat":"Racing","emoji":"🚙","desc":"Stunt driving","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Color Pencil Run","cat":"Skill","emoji":"✏️","desc":"Colourful running challenge","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Bad Ice-Cream","cat":"Co-op","emoji":"🍦","desc":"Collect fruit and avoid enemies","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Nugget Royale","cat":"Action","emoji":"🐔","desc":"Last player standing","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Cartoon Mini Racing","cat":"Racing","emoji":"🏎️","desc":"Cartoon racing","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Sushi Party","cat":"Party","emoji":"🍣","desc":"Grow and outlast rivals","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Stunt Protocol","cat":"Racing","emoji":"🚗","desc":"Precision stunt driving","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Four in a Row","cat":"Classics","emoji":"🔴","desc":"Connect four to win","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"ZOOM-BE 2","cat":"Co-op","emoji":"🧟","desc":"Co-op zombie platforming","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Shovel Pirate","cat":"Platform","emoji":"🏴‍☠️","desc":"Pirate platform adventure","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Swordtail","cat":"Action","emoji":"🦈","desc":"Underwater action","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Blumgi Dragon","cat":"Action","emoji":"🐉","desc":"Dragon action adventure","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Heads Arena: Soccer All Stars","cat":"Sports","emoji":"⚽","desc":"Head-to-head football","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Hockey Stars","cat":"Sports","emoji":"🏒","desc":"Hockey face-off","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Rooftop Snipers","cat":"Action","emoji":"🎯","desc":"Aim and knock rivals off","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"A Small World Cup 2","cat":"Sports","emoji":"🏆","desc":"Tiny football tournament","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Stickman Crazy Box","cat":"Party","emoji":"📦","desc":"Mini-game party","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Max and Mink","cat":"Co-op","emoji":"🦊","desc":"Team up to solve levels","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Battle Golf","cat":"Sports","emoji":"⛳","desc":"Golf with a competitive twist","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"ZOOM-BE","cat":"Co-op","emoji":"🧟","desc":"Two-player zombie adventure","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Bacon May Die","cat":"Action","emoji":"🐷","desc":"Survive the enemy waves","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Ragdoll Soccer","cat":"Sports","emoji":"⚽","desc":"Wobbly football fun","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Animals Volleyball","cat":"Sports","emoji":"🏐","desc":"Animal volleyball","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Foosball","cat":"Sports","emoji":"⚽","desc":"Table football","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Duo Vikings","cat":"Co-op","emoji":"🛡️","desc":"Viking teamwork","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"House of Hazards","cat":"Party","emoji":"🏠","desc":"Complete tasks and dodge hazards","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Bouncy Basketball","cat":"Sports","emoji":"🏀","desc":"Jump and shoot to score","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"G-Switch 4","cat":"Platform","emoji":"⚡","desc":"Gravity-switching action","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Tube Jumpers","cat":"Party","emoji":"🌊","desc":"Stay on the tube","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Chess Multiplayer","cat":"Classics","emoji":"♟️","desc":"Online chess classic","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Duo Vikings 2","cat":"Co-op","emoji":"🛡️","desc":"More Viking puzzles","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Master Checkers","cat":"Classics","emoji":"⚫","desc":"Checkers strategy","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Tank Trouble 2","cat":"Action","emoji":"🛡️","desc":"Tank maze battles","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Rowdy Wrestling","cat":"Sports","emoji":"🤼","desc":"Arcade wrestling","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Snakes and Ladders","cat":"Classics","emoji":"🎲","desc":"A board-game classic","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Rooftop Snipers 2","cat":"Action","emoji":"🎯","desc":"Duel on the rooftop","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Ludo Multiplayer","cat":"Classics","emoji":"🎲","desc":"A multiplayer board game","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Stickman Climb 3D","cat":"Co-op","emoji":"🧗","desc":"Climb through a 3D obstacle course","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Punchers","cat":"Action","emoji":"🥊","desc":"Punch your way to victory","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"A Pretty Odd Bunny: Roast it!","cat":"Action","emoji":"🐰","desc":"A quirky bunny adventure","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Duel of Chance","cat":"Party","emoji":"🎲","desc":"A quick game of luck","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Bumper Cars Soccer","cat":"Sports","emoji":"🚘","desc":"Crash and score goals","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Find the Nibbys!","cat":"Puzzle","emoji":"🔎","desc":"Search for hidden characters","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"8Bit Fiesta","cat":"Party","emoji":"🕹️","desc":"Retro party mini-games","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Last Warriors","cat":"Action","emoji":"⚔️","desc":"Battle for survival","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Cow Castle","cat":"Adventure","emoji":"🐮","desc":"A playful castle adventure","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Mad Cars Racing and Crash","cat":"Racing","emoji":"🚗","desc":"Race and crash through tracks","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Moto Trial Racing 2","cat":"Racing","emoji":"🏍️","desc":"Motorbike obstacle racing","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Dunkers","cat":"Sports","emoji":"🏀","desc":"Arcade basketball","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Court Kings 3D","cat":"Sports","emoji":"🏀","desc":"Three-dimensional basketball","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Truck Slam","cat":"Racing","emoji":"🚚","desc":"Truck racing and collisions","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Sumo Party","cat":"Party","emoji":"🤼","desc":"Sumo wrestling mini-games","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"ZOOM-BE 3","cat":"Co-op","emoji":"🧟","desc":"More co-op zombie puzzles","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Bacon Survivor","cat":"Action","emoji":"🐷","desc":"Survive waves of enemies","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Ooze Odyssey","cat":"Platform","emoji":"🟢","desc":"A gooey platform adventure","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"G-Switch 2","cat":"Platform","emoji":"⚡","desc":"Flip gravity to keep running","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Lava Bird","cat":"Arcade","emoji":"🐦","desc":"Fly through a hot challenge","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Flipside","cat":"Racing","emoji":"🏁","desc":"Side-by-side racing","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Funny Food Duel","cat":"Party","emoji":"🍔","desc":"A funny food-catching contest","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Duo Vikings 3","cat":"Co-op","emoji":"🛡️","desc":"Viking teamwork continues","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Bad Ice-Cream 2","cat":"Co-op","emoji":"🍦","desc":"Collect fruit and outsmart enemies","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"MiniBattles","cat":"Party","emoji":"🎮","desc":"A set of two-player mini-games","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Cubies","cat":"Arcade","emoji":"🧊","desc":"Colourful arcade challenge","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"G-Switch 3","cat":"Platform","emoji":"⚡","desc":"Gravity-switching platform action","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"2 Player City Racing 2","cat":"Racing","emoji":"🚘","desc":"City racing for two","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Bad Ice-Cream 3","cat":"Co-op","emoji":"🍦","desc":"More icy co-op levels","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Squish Run","cat":"Platform","emoji":"🏃","desc":"Run and dodge obstacles","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Duo Survival 2","cat":"Co-op","emoji":"🧩","desc":"Escape and solve puzzles together","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Cave Chaos","cat":"Platform","emoji":"🦇","desc":"Make it through a collapsing cave","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Basket Swooshes","cat":"Sports","emoji":"🏀","desc":"Shoot hoops against a rival","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Cartoon Racers: North Pole","cat":"Racing","emoji":"🎄","desc":"Festive kart racing","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Thumb Fighter Christmas","cat":"Party","emoji":"👍","desc":"A festive thumb-fighting duel","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Touchdowners","cat":"Sports","emoji":"🏈","desc":"Chaotic American football","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Crazy Bikes","cat":"Racing","emoji":"🚲","desc":"Race bikes through tricky tracks","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Jackfrost","cat":"Platform","emoji":"❄️","desc":"A frosty arcade platformer","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Water Polo Ragdoll","cat":"Sports","emoji":"🤽","desc":"Ragdoll water polo","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"G-Switch","cat":"Platform","emoji":"⚡","desc":"The original gravity-run challenge","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Duo Survival 3","cat":"Co-op","emoji":"🧩","desc":"Another two-player survival journey","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"SuperBattle 2","cat":"Action","emoji":"💥","desc":"Head-to-head arcade battles","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Rainbogeddon","cat":"Arcade","emoji":"🌈","desc":"Colourful arcade action","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Fixing Time","cat":"Puzzle","emoji":"🔧","desc":"Solve repair-themed puzzles","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"2 Player City Racing","cat":"Racing","emoji":"🚗","desc":"Race around the city","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Bump Battle Royale","cat":"Action","emoji":"💢","desc":"Bump opponents out of the arena","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Bearsus","cat":"Action","emoji":"🐻","desc":"Bear versus bear fighting","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Calamari","cat":"Arcade","emoji":"🦑","desc":"Arcade survival challenge","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Pixel Volley","cat":"Sports","emoji":"🏐","desc":"Pixel-art volleyball","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Nitrome Must Die","cat":"Action","emoji":"👾","desc":"Retro action platforming","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Kate's Cooking Party 2","cat":"Party","emoji":"🍰","desc":"A cooking party challenge","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Backgammon Online","cat":"Classics","emoji":"🎲","desc":"Classic backgammon","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Sink It","cat":"Sports","emoji":"🏀","desc":"Aim and sink your shots","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"}];
-const popularGames=[{"name":"GoBattle 2","cat":"Action","emoji":"⚔️","desc":"Battle arena","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"MineFun.io","cat":"Arcade","emoji":"⛏️","desc":"Popular pick","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Master Chess","cat":"Arcade","emoji":"♟️","desc":"Popular pick","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Stickman Battle","cat":"Action","emoji":"🥷","desc":"Stickman showdown","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Tag","cat":"Party","emoji":"🏃","desc":"Chase your friend","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Hide and Paint","cat":"Arcade","emoji":"🎨","desc":"Popular pick","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Drift Boss","cat":"Arcade","emoji":"🏎️","desc":"Popular pick","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Retro Bowl","cat":"Arcade","emoji":"🏈","desc":"Popular pick","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Stickman Hook","cat":"Arcade","emoji":"🪝","desc":"Popular pick","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Monkey Mart","cat":"Arcade","emoji":"🐵","desc":"Popular pick","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Blocky Blast Puzzle","cat":"Arcade","emoji":"🧩","desc":"Popular pick","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Level Devil","cat":"Action","emoji":"😈","desc":"Trap-filled platforming","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"}];
-const featuredGames=[{"name":"Stickman Battle","cat":"Action","emoji":"🥷","desc":"Stickman showdown","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Level Devil","cat":"Action","emoji":"😈","desc":"Trap-filled platforming","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Temple of Boom","cat":"Action","emoji":"💥","desc":"Two-player arcade action","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Zombie Rush","cat":"Action","emoji":"🧟","desc":"Survive the zombie rush","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Pets Park","cat":"Co-op","emoji":"🐾","desc":"Play together with cute pets","bg":"linear-gradient(135deg,#ffc0d9,#e78fca)"},{"name":"Stick Rush","cat":"Action","emoji":"🗡️","desc":"Defend the arena","bg":"linear-gradient(135deg,#ded7ff,#a99bea)"},{"name":"Two Button Bounce","cat":"Arcade","emoji":"🟠","desc":"One-button timing fun","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Poor Bunny","cat":"Co-op","emoji":"🐰","desc":"Dodge traps and collect carrots","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Tennis Masters","cat":"Sports","emoji":"🎾","desc":"Fast tennis matches","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"},{"name":"Friday Night Funkin'","cat":"Arcade","emoji":"🎤","desc":"Rhythm challenge","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"}];
-const topFive=[{"name":"Poor Bunny","cat":"Co-op","emoji":"🐰","desc":"Dodge traps and collect carrots","bg":"linear-gradient(135deg,#a8d7ff,#7488e8)"},{"name":"Tube Jumpers","cat":"Party","emoji":"🌊","desc":"Stay on the tube","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"Tag","cat":"Party","emoji":"🏃","desc":"Chase your friend","bg":"linear-gradient(135deg,#ffb36b,#ff6f61)"},{"name":"House of Hazards","cat":"Party","emoji":"🏠","desc":"Complete tasks and dodge hazards","bg":"linear-gradient(135deg,#ffe58b,#f5a35b)"},{"name":"Basketball Stars","cat":"Sports","emoji":"🏀","desc":"One-on-one basketball","bg":"linear-gradient(135deg,#b6e3bd,#55ad7b)"}];
-const grid=document.getElementById('game-grid'),search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty'),catalogTitle=document.getElementById('catalog-title'),catalogDescription=document.getElementById('catalog-description');
-let activeFilter='All',showAll=false;
-function makeCard(g,small=false){
- const b=document.createElement('button');b.type='button';b.className='game-card';b.setAttribute('aria-label','Play '+g.name+' on this page');
- const art=document.createElement('span');art.className='game-art';art.style.background=g.bg;
- const emoji=document.createElement('span');emoji.className='game-emoji';emoji.textContent=g.emoji;emoji.setAttribute('aria-hidden','true');art.appendChild(emoji);
- const name=document.createElement('span');name.className='game-name';name.textContent=g.name;b.append(art,name);
- if(!small){const meta=document.createElement('span');meta.className='game-meta';meta.textContent=g.cat+' · '+g.desc;b.appendChild(meta);}
- b.addEventListener('click',()=>launchGame(g));return b;
-}
-function fillStrip(id,arr,small=true){const el=document.getElementById(id);arr.forEach(g=>el.appendChild(makeCard(g,small)));}
-fillStrip('popular-strip',popularGames,true);
-fillStrip('featured-grid',featuredGames,true);
-fillStrip('popular-five',topFive,true);
-function applyFilter(filter){activeFilter=filter;showAll=false;document.querySelectorAll('.filter-pill').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));renderCatalog();}
-function renderCatalog(){
- const q=search.value.trim().toLowerCase();
- const matches=games.filter(g=>(activeFilter==='All'||g.cat===activeFilter)&&(q===''||(g.name+' '+g.cat+' '+g.desc).toLowerCase().includes(q)));
- const visible=showAll?matches:matches.slice(0,48);
- grid.querySelectorAll('.game-card').forEach(el=>el.remove());
- visible.forEach(g=>grid.insertBefore(makeCard(g),empty));
- empty.style.display=matches.length?'none':'block';
- count.textContent=matches.length+' games';
- catalogTitle.textContent=q?'Search results':activeFilter==='All'?'All 2 player games':activeFilter+' games';
- catalogDescription.textContent=q?'Games matching your search':'Browse the local multiplayer catalogue and open a playable demo.';
- document.getElementById('load-more').style.display=matches.length>48?'block':'none';
- document.getElementById('load-more').textContent=showAll?'Show fewer games':'Show more games';
-}
-document.querySelectorAll('.filter-pill').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
-search.addEventListener('input',()=>{applyFilter('All');});
-document.getElementById('load-more').addEventListener('click',()=>{showAll=!showAll;renderCatalog();});
-renderCatalog();
-
-const modal=document.getElementById('game-modal'),canvas=document.getElementById('game-canvas'),ctx=canvas.getContext('2d');
-const gameName=document.getElementById('game-name'),subtitle=document.getElementById('game-subtitle'),instructions=document.getElementById('game-instructions');
-let currentGame=null,mode='arena',running=false,raf=0,last=0,state={};
-const touchControls=document.getElementById('touch-controls'),partyStatus=document.getElementById('party-status');
-const keyboardKeys=new Set(),touchKeys=new Map();
-const isPressed=key=>keyboardKeys.has(key)||[...touchKeys.values()].some(input=>input.key===key);
-const controlMaps={
- pong:[['up','down'],[['w','s'],['arrowup','arrowdown']]],
- race:[['left','right'],[['a','d'],['arrowleft','arrowright']]],
- party:[['react'],[['a'],['l']]],
- arena:[['up','left','down','right'],[['w','a','s','d'],['arrowup','arrowleft','arrowdown','arrowright']]]
-};
-const controlLabels={up:'▲',left:'◀',down:'▼',right:'▶',react:'React'};
-const classicBoard={left:150,top:62,cellWidth:200,cellHeight:126};
-function resetInputs(){
- keyboardKeys.clear();
- for(const button of touchControls.querySelectorAll('.is-pressed'))button.classList.remove('is-pressed');
- touchKeys.clear();
-}
-function releaseTouch(pointerId){
- const input=touchKeys.get(pointerId);
- if(!input)return;
- touchKeys.delete(pointerId);
- if(![...touchKeys.values()].some(active=>active.button===input.button))input.button.classList.remove('is-pressed');
-}
-function renderTouchControls(){
- touchControls.replaceChildren();
- touchControls.hidden=mode==='classic';
- partyStatus.hidden=mode!=='party';
- if(mode==='classic')return;
- const [directions,players]=controlMaps[mode]||controlMaps.arena;
- players.forEach((player,index)=>{
-  const group=document.createElement('div'),title=document.createElement('strong'),pad=document.createElement('div');
-  group.className='touch-player';
-  title.textContent='Player '+(index+1);
-  pad.className='touch-pad'+(directions.length===4?'':' touch-row');
-  player.forEach((key,i)=>{
-   const direction=directions[i],button=document.createElement('button');
-   button.type='button';
-   button.dataset.direction=direction;
-   button.setAttribute('aria-label',title.textContent+' '+direction);
-   button.textContent=controlLabels[direction];
-   button.addEventListener('pointerdown',e=>{
-    if(e.button!==0||!running)return;
-    e.preventDefault();
-    button.setPointerCapture(e.pointerId);
-    touchKeys.set(e.pointerId,{key,button});
-    button.classList.add('is-pressed');
-    if(mode==='party')react(index+1);
-   });
-   for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,e=>releaseTouch(e.pointerId));
-   if(direction==='react')button.addEventListener('click',e=>{if(e.detail===0)react(index+1);});
-   pad.appendChild(button);
-  });
-  group.append(title,pad);
-  touchControls.appendChild(group);
- });
-}
-function react(player){
- if(mode!=='party'||!running||state.over)return;
- const early=state.phase==='wait';
- if(!early&&state.phase!=='go')return;
- state.phase='result';
- state.over=true;
- state.message=early
-  ? 'FALSE START! PLAYER '+(3-player)+' WINS!'
-  : 'PLAYER '+player+' WINS! Reaction: '+((performance.now()-state.start)/1000).toFixed(2)+'s';
- drawPartyStatus();
-}
-function drawPartyStatus(){
- partyStatus.textContent=state.phase==='wait'?'Wait for green.':state.phase==='go'?'GO! React now.':state.message;
-}
-function launchGame(g){currentGame=g;mode=g.cat==='Sports'?'pong':g.cat==='Racing'?'race':g.cat==='Classics'?'classic':g.cat==='Co-op'?'coop':g.cat==='Party'?'party':'arena';gameName.textContent=g.name;subtitle.textContent='Local playable prototype · '+g.cat+' · This is an original mini-game demo';instructions.textContent=mode==='pong'?'Player 1: W / S · Player 2: ↑ / ↓ · First to 5 points wins.':mode==='race'?'Player 1: A / D · Player 2: ← / → · Dodge the blocks and survive!':mode==='classic'?'Tap a square or use 1–9. Player 1 is X, Player 2 is O. Get three in a row.':mode==='coop'?'Both players collect the glowing stars. P1: WASD · P2: Arrow keys.':mode==='party'?'Tap React or press A (P1) / L (P2) when GO appears. False starts lose the round.':'Player 1: WASD · Player 2: Arrow keys · Bump your rival off the arena!';modal.classList.add('open');document.body.style.overflow='hidden';renderTouchControls();resetGame();if(mode!=='classic')loop();else drawClassic();document.getElementById('close-game').focus();}
-function resetGame(){cancelAnimationFrame(raf);running=true;last=0;resetInputs();state={score1:0,score2:0,over:false};if(mode==='pong')Object.assign(state,{x:450,y:253,vx:5,vy:3,p1:220,p2:220});if(mode==='race')Object.assign(state,{p1:300,p2:600,obstacles:[],t:0,life1:0,life2:0});if(mode==='arena')Object.assign(state,{p1:{x:220,y:250,vx:0,vy:0},p2:{x:680,y:250,vx:0,vy:0},t:0});if(mode==='coop')Object.assign(state,{p1:{x:200,y:250},p2:{x:700,y:250},stars:0,coin:{x:450,y:250}});if(mode==='party')Object.assign(state,{phase:'wait',wait:1.5+Math.random()*3,start:0});if(mode==='party')drawPartyStatus();if(mode==='classic')Object.assign(state,{cells:Array(9).fill(''),turn:'X'});if(mode!=='classic')draw();else drawClassic();}
-function closeGame(){running=false;resetInputs();cancelAnimationFrame(raf);modal.classList.remove('open');document.body.style.overflow='';}
-document.getElementById('close-game').addEventListener('click',closeGame);document.getElementById('back-games').addEventListener('click',closeGame);document.getElementById('restart-game').addEventListener('click',()=>{if(currentGame){resetGame();if(mode!=='classic')loop();}});
-document.addEventListener('keydown',e=>{
- if(!running)return;
- if(e.key==='Escape'){closeGame();return;}
- const key=e.key.toLowerCase();
- if(key.startsWith('arrow'))e.preventDefault();
- if(mode==='party'){
-  if(!e.repeat&&(key==='a'||key==='l'))react(key==='a'?1:2);
-  return;
- }
- if(mode==='classic'){
-  if(!e.repeat&&/^[1-9]$/.test(key))playCell(Number(key)-1);
-  return;
- }
- if(['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright'].includes(key))keyboardKeys.add(key);
-});
-document.addEventListener('keyup',e=>keyboardKeys.delete(e.key.toLowerCase()));
-window.addEventListener('blur',resetInputs);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)resetInputs();});
-function text(s,x,y,size=22,color='#fff',align='center'){ctx.fillStyle=color;ctx.font='bold '+size+'px system-ui';ctx.textAlign=align;ctx.fillText(s,x,y);}
-function draw(){ctx.clearRect(0,0,900,506);ctx.fillStyle='#101b2d';ctx.fillRect(0,0,900,506);if(mode==='pong')drawPong();else if(mode==='race')drawRace();else if(mode==='arena')drawArena();else if(mode==='coop')drawCoop();else if(mode==='party')drawParty();}
-function drawPong(){ctx.strokeStyle='#52617b';ctx.setLineDash([10,12]);ctx.beginPath();ctx.moveTo(450,15);ctx.lineTo(450,491);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#4de7ff';ctx.fillRect(35,state.p1,14,78);ctx.fillStyle='#ff68ae';ctx.fillRect(851,state.p2,14,78);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(state.x,state.y,11,0,Math.PI*2);ctx.fill();text(state.score1,390,50,34,'#4de7ff');text(state.score2,510,50,34,'#ff68ae');if(state.over)text((state.score1>=5?'PLAYER 1 WINS!':'PLAYER 2 WINS!')+'  ·  RESTART TO PLAY AGAIN',450,260,25);}
-function drawRace(){ctx.fillStyle='#25334a';ctx.fillRect(150,0,600,506);ctx.strokeStyle='#ffffff55';ctx.setLineDash([25,20]);ctx.beginPath();ctx.moveTo(450,0);ctx.lineTo(450,506);ctx.stroke();ctx.setLineDash([]);for(const o of state.obstacles||[]){ctx.fillStyle='#ffc857';ctx.fillRect(o.x,o.y,44,35)}ctx.fillStyle='#4de7ff';ctx.fillRect(state.p1-24,420,34,58);ctx.fillStyle='#ff68ae';ctx.fillRect(state.p2-10,420,34,58);text('P1 '+Math.floor(state.life1/10),260,40,20,'#4de7ff');text('P2 '+Math.floor(state.life2/10),640,40,20,'#ff68ae');if(state.over)text(state.winner+' WINS! · RESTART',450,250,28);}
-function drawArena(){for(let x=20;x<900;x+=40)for(let y=20;y<506;y+=40){ctx.fillStyle='#ffffff09';ctx.fillRect(x,y,1,1)}for(const [p,col] of [[state.p1,'#4de7ff'],[state.p2,'#ff68ae']]){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,24,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x-6,p.y-4,4,0,Math.PI*2);ctx.arc(p.x+6,p.y-4,4,0,Math.PI*2);ctx.fill()}text('P1 '+state.score1,120,40,22,'#4de7ff');text('P2 '+state.score2,780,40,22,'#ff68ae');if(state.over)text(state.winner+' WINS! · RESTART',450,260,28);}
-function drawCoop(){ctx.fillStyle='#ffffff08';for(let x=0;x<900;x+=45)ctx.fillRect(x,0,1,506);ctx.fillStyle='#ffe66d';ctx.beginPath();ctx.arc(state.coin.x,state.coin.y,13,0,Math.PI*2);ctx.fill();for(const [p,col] of [[state.p1,'#4de7ff'],[state.p2,'#ff68ae']]){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,19,0,Math.PI*2);ctx.fill()}text('STARS '+state.stars,450,38,24);if(state.over)text('TEAMWORK! YOU COLLECTED 10 STARS',450,260,25);}
-function drawParty(){text(state.phase==='wait'?'WAIT FOR GREEN!':state.phase==='go'?'GO! REACT NOW!':state.phase==='result'?state.message:'FALSE START!',450,220,30,state.phase==='go'?'#7dff91':'#fff');text('P1: A',220,390,26,'#4de7ff');text('P2: L',680,390,26,'#ff68ae');}
-function loop(ts=0){if(!running||mode==='classic')return;const dt=Math.min((ts-last)/16.67||1,2);last=ts;update(dt);draw();raf=requestAnimationFrame(loop);}
-function update(d){if(state.over)return;
- if(mode==='pong'){if(isPressed('w'))state.p1-=7*d;if(isPressed('s'))state.p1+=7*d;if(isPressed('arrowup'))state.p2-=7*d;if(isPressed('arrowdown'))state.p2+=7*d;state.p1=Math.max(0,Math.min(428,state.p1));state.p2=Math.max(0,Math.min(428,state.p2));state.x+=state.vx*d;state.y+=state.vy*d;if(state.y<10||state.y>496)state.vy*=-1;if(state.x<55&&state.y>state.p1-6&&state.y<state.p1+84){state.vx=Math.abs(state.vx)*1.04;state.x=55}if(state.x>845&&state.y>state.p2-6&&state.y<state.p2+84){state.vx=-Math.abs(state.vx)*1.04;state.x=845}if(state.x<0){state.score2++;state.x=450;state.y=253;state.vx=5;state.vy=3}if(state.x>900){state.score1++;state.x=450;state.y=253;state.vx=-5;state.vy=-3}if(state.score1>=5||state.score2>=5)state.over=true;}
- if(mode==='race'){state.t+=d;if(state.t>24){state.t=0;state.obstacles.push({x:180+Math.random()*520,y:-40})}state.obstacles.forEach(o=>o.y+=5*d);state.obstacles=state.obstacles.filter(o=>o.y<530);if(isPressed('a'))state.p1-=5*d;if(isPressed('d'))state.p1+=5*d;if(isPressed('arrowleft'))state.p2-=5*d;if(isPressed('arrowright'))state.p2+=5*d;state.p1=Math.max(180,Math.min(420,state.p1));state.p2=Math.max(480,Math.min(720,state.p2));for(const o of state.obstacles){if(Math.abs(o.x+22-state.p1)<35&&o.y>395&&o.y<480)state.life1++;if(Math.abs(o.x+22-state.p2)<35&&o.y>395&&o.y<480)state.life2++;}if(state.life1>80||state.life2>80){state.over=true;state.winner=state.life1>state.life2?'PLAYER 2':'PLAYER 1';}}
- if(mode==='arena'){for(const [p,up,down,left,right] of [[state.p1,'w','s','a','d'],[state.p2,'arrowup','arrowdown','arrowleft','arrowright']]){if(isPressed(up))p.y-=4*d;if(isPressed(down))p.y+=4*d;if(isPressed(left))p.x-=4*d;if(isPressed(right))p.x+=4*d;p.x=Math.max(24,Math.min(876,p.x));p.y=Math.max(24,Math.min(482,p.y));}let dx=state.p1.x-state.p2.x,dy=state.p1.y-state.p2.y,dist=Math.hypot(dx,dy)||1;if(dist<46){state.p1.x+=dx/dist*3;state.p1.y+=dy/dist*3;state.p2.x-=dx/dist*3;state.p2.y-=dy/dist*3;state.score1+=.025;state.score2+=.025}state.t+=d;if(state.t>40){state.t=0;state.score1=Math.floor(state.score1);state.score2=Math.floor(state.score2)}if(state.score1>=3||state.score2>=3){state.over=true;state.winner=state.score1>=3?'PLAYER 1':'PLAYER 2';}}
- if(mode==='coop'){for(const [p,up,down,left,right] of [[state.p1,'w','s','a','d'],[state.p2,'arrowup','arrowdown','arrowleft','arrowright']]){if(isPressed(up))p.y-=4*d;if(isPressed(down))p.y+=4*d;if(isPressed(left))p.x-=4*d;if(isPressed(right))p.x+=4*d;p.x=Math.max(20,Math.min(880,p.x));p.y=Math.max(20,Math.min(486,p.y));if(Math.hypot(p.x-state.coin.x,p.y-state.coin.y)<30){state.stars++;state.coin={x:40+Math.random()*820,y:40+Math.random()*420};}}if(state.stars>=10)state.over=true;}
- if(mode==='party'&&state.phase==='wait'){
-  state.wait-=.016*d;
-  if(state.wait<=0){state.phase='go';state.start=performance.now();drawPartyStatus();}
- }
-}
-function drawClassic(){
- const {left,top,cellWidth,cellHeight}=classicBoard,right=left+3*cellWidth,bottom=top+3*cellHeight;
- ctx.clearRect(0,0,900,506);ctx.fillStyle='#101b2d';ctx.fillRect(0,0,900,506);
- ctx.strokeStyle='#53647b';ctx.lineWidth=5;ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);
- for(let i=1;i<3;i++){
-  ctx.moveTo(left+i*cellWidth,top);ctx.lineTo(left+i*cellWidth,bottom);
-  ctx.moveTo(left,top+i*cellHeight);ctx.lineTo(right,top+i*cellHeight);
- }
- ctx.stroke();
- state.cells.forEach((v,i)=>{
-  if(v)text(v,left+(i%3+.5)*cellWidth,top+(Math.floor(i/3)+.5)*cellHeight+25,72,v==='X'?'#4de7ff':'#ff68ae');
- });
- const win=winner(state.cells);
- if(win||state.cells.every(Boolean))text(win?(win==='X'?'PLAYER 1 WINS!':'PLAYER 2 WINS!'):'DRAW!',450,34,22);
- else text((state.turn==='X'?'PLAYER 1':'PLAYER 2')+' TURN',450,34,20);
-}
-function winner(a){for(const [x,y,z] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(a[x]&&a[x]===a[y]&&a[x]===a[z])return a[x];return null}
-function playCell(i){if(mode!=='classic'||state.cells[i]||winner(state.cells)||state.cells.every(Boolean))return;state.cells[i]=state.turn;state.turn=state.turn==='X'?'O':'X';drawClassic();}
-canvas.addEventListener('click',e=>{
- if(!running||mode!=='classic')return;
- const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*canvas.width,y=(e.clientY-r.top)/r.height*canvas.height;
- const {left,top,cellWidth,cellHeight}=classicBoard;
- const col=Math.floor((x-left)/cellWidth),row=Math.floor((y-top)/cellHeight);
- if(col>=0&&col<3&&row>=0&&row<3)playCell(row*3+col);
-});
-</script>
+<dialog class="game-modal" id="game-modal" aria-labelledby="game-name" aria-describedby="game-instructions">
+ <div class="game-window">
+  <div class="game-top"><div><p class="eyebrow" id="game-subtitle">LOCAL ARCADE</p><h2 id="game-name">Game</h2></div>
+   <div class="game-actions"><button type="button" id="restart-game" aria-label="Restart game" title="Restart game">↻<span> Restart</span></button><button type="button" id="close-game" aria-label="Close game" title="Close game" autofocus>×</button></div></div>
+  <p class="instructions" id="game-instructions"></p>
+  <div class="game-stage"><canvas id="game-canvas" width="900" height="506" aria-label="Game board"></canvas></div>
+  <p class="party-status" id="party-status" role="status" hidden></p>
+  <div class="touch-controls" id="touch-controls" hidden></div>
+  <noscript>Enable JavaScript to play.</noscript>
+ </div>
+</dialog>
+<noscript><p class="wrap">Enable JavaScript to browse and play the arcade.</p></noscript>
 </body>
 </html>
