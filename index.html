@@ -21,10 +21,10 @@
 .game-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:19px 13px}.game-grid .game-art{aspect-ratio:1.1;border-radius:16px}.game-grid .game-name{font-size:12px}.game-meta{font-size:10px;color:var(--muted);display:block;margin:3px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{display:none;grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 10px}.load-more{display:block;margin:25px auto 0;background:#202124;color:white;border:0;border-radius:11px;padding:12px 23px;font-size:13px;font-weight:850}.load-more:hover{background:#3b4144}
 .content-area{max-width:1040px;margin:54px auto 0;border-top:1px solid var(--line);padding-top:30px}.content-area h2{font-size:24px;letter-spacing:-.6px;margin:33px 0 10px}.content-area h3{font-size:18px;margin:24px 0 8px}.content-area p{font-size:14px;line-height:1.8;color:#555d62;margin:8px 0}.content-area ul{padding-left:22px;color:#51595e;font-size:14px;line-height:1.9}.popular-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:18px 0}.popular-five .game-art{border-radius:14px}.popular-five strong{display:block;font-size:12px;margin:8px 2px}.info-table{width:100%;border-collapse:collapse;margin:14px 0 28px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.info-table th,.info-table td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6;vertical-align:top}.info-table th{background:#f1f5f3;font-weight:850}.info-table td:first-child{font-weight:850;white-space:nowrap}.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:9px 0}.faq summary{cursor:pointer;font-weight:850;font-size:14px}.faq details p{margin:9px 0 0}.footer{background:#fff;border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);font-size:12px}.footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer strong{color:#34383c}.footer a{color:#626970;text-decoration:none;margin-right:14px}
-.game-modal{position:fixed;inset:0;z-index:50;background:#10151edb;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}.game-modal.open{display:flex}.game-window{width:min(940px,100%);max-height:95vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 25px 90px #0005}.game-top{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}.game-top h2{font-size:19px;margin:0}.game-top p{font-size:12px;color:var(--muted);margin:3px 0 0}.game-top .close{margin-left:auto;border:0;border-radius:12px;width:40px;height:40px;background:#f0f1f2;font-size:23px;cursor:pointer}.game-stage{padding:18px;background:#f4f7f7}.game-canvas{display:block;width:100%;max-height:57vh;aspect-ratio:16/9;background:#101b2d;border-radius:16px;touch-action:none}.game-instructions{text-align:center;color:#555e66;font-size:13px;line-height:1.6;padding:0 10px 12px}.game-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 20px 20px}.game-actions button,.touch-controls button{border:0;border-radius:12px;padding:11px 16px;background:#00a86b;color:white;font-weight:800;cursor:pointer}.game-actions button.secondary{background:#edf0f1;color:#25292c}.touch-controls{display:none;justify-content:center;gap:18px;padding:0 20px 16px}.touch-controls button{min-width:100px;touch-action:none}
+.game-modal{position:fixed;inset:0;z-index:50;background:#10151edb;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}.game-modal.open{display:flex}.game-window{width:min(940px,100%);max-height:95vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 25px 90px #0005}.game-top{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}.game-top h2{font-size:19px;margin:0}.game-top p{font-size:12px;color:var(--muted);margin:3px 0 0}.game-top .close{margin-left:auto;border:0;border-radius:12px;width:40px;height:40px;background:#f0f1f2;font-size:23px;cursor:pointer}.game-stage{padding:18px;background:#f4f7f7}.game-canvas{display:block;width:100%;max-height:57vh;aspect-ratio:16/9;background:#101b2d;border-radius:16px;touch-action:none}.game-instructions{text-align:center;color:#555e66;font-size:13px;line-height:1.6;padding:0 10px 12px}.game-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 20px 20px}.game-actions button,.touch-controls button{border:0;border-radius:12px;padding:11px 16px;background:#00a86b;color:white;font-weight:800;cursor:pointer}.game-actions button.secondary{background:#edf0f1;color:#25292c}.touch-controls{display:none;justify-content:center;gap:18px;padding:0 20px 16px}.touch-controls button{min-width:44px;min-height:44px;padding:8px;touch-action:none;user-select:none}.touch-controls[hidden]{display:none!important}.touch-player{display:grid;justify-items:center;gap:5px;min-width:0}.touch-player strong{font-size:12px;color:#146781}.touch-player:nth-child(2) strong{color:#a42e6b}.touch-pad{display:grid;grid-template-columns:repeat(3,44px);gap:3px;justify-content:center}.touch-pad button[data-direction="up"]{grid-column:2}.touch-pad button[data-direction="left"]{grid-row:2;grid-column:1}.touch-pad button[data-direction="down"]{grid-row:2;grid-column:2}.touch-pad button[data-direction="right"]{grid-row:2;grid-column:3}.touch-pad.touch-row{display:flex}.touch-pad button.is-pressed{background:#006941;outline:2px solid #69e5b2;outline-offset:-4px}.touch-pad.touch-row button[data-direction="react"]{padding-inline:12px}.party-status{margin:0 0 8px;text-align:center;font-size:13px;font-weight:800;color:#202832}.party-status[hidden]{display:none}@media(any-pointer:coarse){.touch-controls{display:flex}}
 @media(max-width:1150px){.game-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.featured-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.popular-strip{grid-template-columns:repeat(12,92px)}}
 @media(max-width:850px){.topbar{padding:0 15px;gap:14px}.header-right{display:none}.site-cats{padding:0 9px}.wrap{padding:18px 15px 45px}.game-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.popular-strip{grid-template-columns:repeat(12,88px)}.content-area{margin-top:42px}}
-@media(max-width:600px){.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:9px 12px;gap:10px}.brand{font-size:20px}.brand-mark{width:33px;height:33px}.search{order:3;flex-basis:100%;max-width:none}.search input{height:40px}.site-cats{top:0;position:relative}.site-cats a{padding:12px 9px 10px;font-size:11px}.wrap{padding:14px 12px 38px}.page-heading{margin:20px 0 9px}.page-heading h1{font-size:29px}.featured-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.featured-grid .game-name{font-size:10px}.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 9px}.game-grid .game-name{font-size:11px}.game-grid .game-art{border-radius:12px}.popular-five{grid-template-columns:repeat(3,minmax(0,1fr))}.info-table td:first-child{white-space:normal}.content-area h2{font-size:21px}.game-modal{padding:7px}.game-window{border-radius:15px}.game-stage{padding:9px}.game-top{padding:12px}.touch-controls{display:flex}.game-canvas{aspect-ratio:4/3}.game-instructions{font-size:12px}}
+@media(max-width:600px){.topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:9px 12px;gap:10px}.brand{font-size:20px}.brand-mark{width:33px;height:33px}.search{order:3;flex-basis:100%;max-width:none}.search input{height:40px}.site-cats{top:0;position:relative}.site-cats a{padding:12px 9px 10px;font-size:11px}.wrap{padding:14px 12px 38px}.page-heading{margin:20px 0 9px}.page-heading h1{font-size:29px}.featured-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.featured-grid .game-name{font-size:10px}.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 9px}.game-grid .game-name{font-size:11px}.game-grid .game-art{border-radius:12px}.popular-five{grid-template-columns:repeat(3,minmax(0,1fr))}.info-table td:first-child{white-space:normal}.content-area h2{font-size:21px}.game-modal{padding:7px}.game-window{border-radius:15px}.game-stage{padding:9px}.game-top{padding:12px}.touch-controls{display:flex;gap:10px;padding-inline:6px}.game-canvas{aspect-ratio:4/3}.game-instructions{font-size:12px}}
 @media(max-width:390px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.featured-grid{gap:6px}.featured-grid .game-name{font-size:9px}}
 </style>
 </head>
@@ -110,7 +110,8 @@
  <div class="game-window"><div class="game-top"><div><h2 id="game-name">Game</h2><p id="game-subtitle">Local playable prototype · Play right here</p></div><button class="close" id="close-game" aria-label="Close game">×</button></div>
  <div class="game-stage"><canvas class="game-canvas" id="game-canvas" width="900" height="506" aria-label="Playable local mini-game"></canvas></div>
  <div class="game-instructions" id="game-instructions"></div>
- <div class="touch-controls"><button id="p1-touch">Player 1 ▲</button><button id="p2-touch">Player 2 ▲</button></div>
+ <p class="party-status" id="party-status" role="status" hidden></p>
+ <div class="touch-controls" id="touch-controls" hidden></div>
  <div class="game-actions"><button id="restart-game">↻ Restart</button><button class="secondary" id="back-games">← All games</button></div>
  </div>
 </div>
@@ -156,33 +157,141 @@ renderCatalog();
 
 const modal=document.getElementById('game-modal'),canvas=document.getElementById('game-canvas'),ctx=canvas.getContext('2d');
 const gameName=document.getElementById('game-name'),subtitle=document.getElementById('game-subtitle'),instructions=document.getElementById('game-instructions');
-let currentGame=null,mode='arena',running=false,raf=0,last=0,keys={},state={};
-function launchGame(g){currentGame=g;mode=g.cat==='Sports'?'pong':g.cat==='Racing'?'race':g.cat==='Classics'?'classic':g.cat==='Co-op'?'coop':g.cat==='Party'?'party':'arena';gameName.textContent=g.name;subtitle.textContent='Local playable prototype · '+g.cat+' · This is an original mini-game demo';instructions.textContent=mode==='pong'?'Player 1: W / S · Player 2: ↑ / ↓ · First to 5 points wins.':mode==='race'?'Player 1: A / D · Player 2: ← / → · Dodge the blocks and survive!':mode==='classic'?'Take turns: Player 1 is X, Player 2 is O. Get three in a row.':mode==='coop'?'Both players collect the glowing stars. P1: WASD · P2: Arrow keys.':mode==='party'?'Press your side’s key when GO appears! P1: A · P2: L. False starts lose the round.':'Player 1: WASD · Player 2: Arrow keys · Bump your rival off the arena!';modal.classList.add('open');document.body.style.overflow='hidden';resetGame();if(mode!=='classic')loop();else drawClassic();document.getElementById('close-game').focus();}
-function resetGame(){cancelAnimationFrame(raf);running=true;last=0;keys={};state={score1:0,score2:0,over:false};if(mode==='pong')Object.assign(state,{x:450,y:253,vx:5,vy:3,p1:220,p2:220});if(mode==='race')Object.assign(state,{p1:450,p2:450,obstacles:[],t:0,life1:0,life2:0});if(mode==='arena')Object.assign(state,{p1:{x:220,y:250,vx:0,vy:0},p2:{x:680,y:250,vx:0,vy:0},t:0});if(mode==='coop')Object.assign(state,{p1:{x:200,y:250},p2:{x:700,y:250},stars:0,coin:{x:450,y:250}});if(mode==='party')Object.assign(state,{phase:'wait',wait:1.5+Math.random()*3,start:0,ready1:false,ready2:false});if(mode==='classic')Object.assign(state,{cells:Array(9).fill(''),turn:'X'});if(mode!=='classic')draw();else drawClassic();}
-function closeGame(){running=false;cancelAnimationFrame(raf);modal.classList.remove('open');document.body.style.overflow='';}
+let currentGame=null,mode='arena',running=false,raf=0,last=0,state={};
+const touchControls=document.getElementById('touch-controls'),partyStatus=document.getElementById('party-status');
+const keyboardKeys=new Set(),touchKeys=new Map();
+const isPressed=key=>keyboardKeys.has(key)||[...touchKeys.values()].some(input=>input.key===key);
+const controlMaps={
+ pong:[['up','down'],[['w','s'],['arrowup','arrowdown']]],
+ race:[['left','right'],[['a','d'],['arrowleft','arrowright']]],
+ party:[['react'],[['a'],['l']]],
+ arena:[['up','left','down','right'],[['w','a','s','d'],['arrowup','arrowleft','arrowdown','arrowright']]]
+};
+const controlLabels={up:'▲',left:'◀',down:'▼',right:'▶',react:'React'};
+const classicBoard={left:150,top:62,cellWidth:200,cellHeight:126};
+function resetInputs(){
+ keyboardKeys.clear();
+ for(const button of touchControls.querySelectorAll('.is-pressed'))button.classList.remove('is-pressed');
+ touchKeys.clear();
+}
+function releaseTouch(pointerId){
+ const input=touchKeys.get(pointerId);
+ if(!input)return;
+ touchKeys.delete(pointerId);
+ if(![...touchKeys.values()].some(active=>active.button===input.button))input.button.classList.remove('is-pressed');
+}
+function renderTouchControls(){
+ touchControls.replaceChildren();
+ touchControls.hidden=mode==='classic';
+ partyStatus.hidden=mode!=='party';
+ if(mode==='classic')return;
+ const [directions,players]=controlMaps[mode]||controlMaps.arena;
+ players.forEach((player,index)=>{
+  const group=document.createElement('div'),title=document.createElement('strong'),pad=document.createElement('div');
+  group.className='touch-player';
+  title.textContent='Player '+(index+1);
+  pad.className='touch-pad'+(directions.length===4?'':' touch-row');
+  player.forEach((key,i)=>{
+   const direction=directions[i],button=document.createElement('button');
+   button.type='button';
+   button.dataset.direction=direction;
+   button.setAttribute('aria-label',title.textContent+' '+direction);
+   button.textContent=controlLabels[direction];
+   button.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!running)return;
+    e.preventDefault();
+    button.setPointerCapture(e.pointerId);
+    touchKeys.set(e.pointerId,{key,button});
+    button.classList.add('is-pressed');
+    if(mode==='party')react(index+1);
+   });
+   for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,e=>releaseTouch(e.pointerId));
+   if(direction==='react')button.addEventListener('click',e=>{if(e.detail===0)react(index+1);});
+   pad.appendChild(button);
+  });
+  group.append(title,pad);
+  touchControls.appendChild(group);
+ });
+}
+function react(player){
+ if(mode!=='party'||!running||state.over)return;
+ const early=state.phase==='wait';
+ if(!early&&state.phase!=='go')return;
+ state.phase='result';
+ state.over=true;
+ state.message=early
+  ? 'FALSE START! PLAYER '+(3-player)+' WINS!'
+  : 'PLAYER '+player+' WINS! Reaction: '+((performance.now()-state.start)/1000).toFixed(2)+'s';
+ drawPartyStatus();
+}
+function drawPartyStatus(){
+ partyStatus.textContent=state.phase==='wait'?'Wait for green.':state.phase==='go'?'GO! React now.':state.message;
+}
+function launchGame(g){currentGame=g;mode=g.cat==='Sports'?'pong':g.cat==='Racing'?'race':g.cat==='Classics'?'classic':g.cat==='Co-op'?'coop':g.cat==='Party'?'party':'arena';gameName.textContent=g.name;subtitle.textContent='Local playable prototype · '+g.cat+' · This is an original mini-game demo';instructions.textContent=mode==='pong'?'Player 1: W / S · Player 2: ↑ / ↓ · First to 5 points wins.':mode==='race'?'Player 1: A / D · Player 2: ← / → · Dodge the blocks and survive!':mode==='classic'?'Tap a square or use 1–9. Player 1 is X, Player 2 is O. Get three in a row.':mode==='coop'?'Both players collect the glowing stars. P1: WASD · P2: Arrow keys.':mode==='party'?'Tap React or press A (P1) / L (P2) when GO appears. False starts lose the round.':'Player 1: WASD · Player 2: Arrow keys · Bump your rival off the arena!';modal.classList.add('open');document.body.style.overflow='hidden';renderTouchControls();resetGame();if(mode!=='classic')loop();else drawClassic();document.getElementById('close-game').focus();}
+function resetGame(){cancelAnimationFrame(raf);running=true;last=0;resetInputs();state={score1:0,score2:0,over:false};if(mode==='pong')Object.assign(state,{x:450,y:253,vx:5,vy:3,p1:220,p2:220});if(mode==='race')Object.assign(state,{p1:300,p2:600,obstacles:[],t:0,life1:0,life2:0});if(mode==='arena')Object.assign(state,{p1:{x:220,y:250,vx:0,vy:0},p2:{x:680,y:250,vx:0,vy:0},t:0});if(mode==='coop')Object.assign(state,{p1:{x:200,y:250},p2:{x:700,y:250},stars:0,coin:{x:450,y:250}});if(mode==='party')Object.assign(state,{phase:'wait',wait:1.5+Math.random()*3,start:0});if(mode==='party')drawPartyStatus();if(mode==='classic')Object.assign(state,{cells:Array(9).fill(''),turn:'X'});if(mode!=='classic')draw();else drawClassic();}
+function closeGame(){running=false;resetInputs();cancelAnimationFrame(raf);modal.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('close-game').addEventListener('click',closeGame);document.getElementById('back-games').addEventListener('click',closeGame);document.getElementById('restart-game').addEventListener('click',()=>{if(currentGame){resetGame();if(mode!=='classic')loop();}});
-document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&modal.classList.contains('open'))e.preventDefault();keys[e.key.toLowerCase()]=true;if(e.key==='Escape'&&modal.classList.contains('open'))closeGame();if(mode==='classic'&&modal.classList.contains('open')&&e.key>='1'&&e.key<='9')playCell(Number(e.key)-1);});
-document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.addEventListener('keydown',e=>{
+ if(!running)return;
+ if(e.key==='Escape'){closeGame();return;}
+ const key=e.key.toLowerCase();
+ if(key.startsWith('arrow'))e.preventDefault();
+ if(mode==='party'){
+  if(!e.repeat&&(key==='a'||key==='l'))react(key==='a'?1:2);
+  return;
+ }
+ if(mode==='classic'){
+  if(!e.repeat&&/^[1-9]$/.test(key))playCell(Number(key)-1);
+  return;
+ }
+ if(['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright'].includes(key))keyboardKeys.add(key);
+});
+document.addEventListener('keyup',e=>keyboardKeys.delete(e.key.toLowerCase()));
+window.addEventListener('blur',resetInputs);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)resetInputs();});
 function text(s,x,y,size=22,color='#fff',align='center'){ctx.fillStyle=color;ctx.font='bold '+size+'px system-ui';ctx.textAlign=align;ctx.fillText(s,x,y);}
 function draw(){ctx.clearRect(0,0,900,506);ctx.fillStyle='#101b2d';ctx.fillRect(0,0,900,506);if(mode==='pong')drawPong();else if(mode==='race')drawRace();else if(mode==='arena')drawArena();else if(mode==='coop')drawCoop();else if(mode==='party')drawParty();}
 function drawPong(){ctx.strokeStyle='#52617b';ctx.setLineDash([10,12]);ctx.beginPath();ctx.moveTo(450,15);ctx.lineTo(450,491);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#4de7ff';ctx.fillRect(35,state.p1,14,78);ctx.fillStyle='#ff68ae';ctx.fillRect(851,state.p2,14,78);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(state.x,state.y,11,0,Math.PI*2);ctx.fill();text(state.score1,390,50,34,'#4de7ff');text(state.score2,510,50,34,'#ff68ae');if(state.over)text((state.score1>=5?'PLAYER 1 WINS!':'PLAYER 2 WINS!')+'  ·  RESTART TO PLAY AGAIN',450,260,25);}
 function drawRace(){ctx.fillStyle='#25334a';ctx.fillRect(150,0,600,506);ctx.strokeStyle='#ffffff55';ctx.setLineDash([25,20]);ctx.beginPath();ctx.moveTo(450,0);ctx.lineTo(450,506);ctx.stroke();ctx.setLineDash([]);for(const o of state.obstacles||[]){ctx.fillStyle='#ffc857';ctx.fillRect(o.x,o.y,44,35)}ctx.fillStyle='#4de7ff';ctx.fillRect(state.p1-24,420,34,58);ctx.fillStyle='#ff68ae';ctx.fillRect(state.p2-10,420,34,58);text('P1 '+Math.floor(state.life1/10),260,40,20,'#4de7ff');text('P2 '+Math.floor(state.life2/10),640,40,20,'#ff68ae');if(state.over)text(state.winner+' WINS! · RESTART',450,250,28);}
 function drawArena(){for(let x=20;x<900;x+=40)for(let y=20;y<506;y+=40){ctx.fillStyle='#ffffff09';ctx.fillRect(x,y,1,1)}for(const [p,col] of [[state.p1,'#4de7ff'],[state.p2,'#ff68ae']]){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,24,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x-6,p.y-4,4,0,Math.PI*2);ctx.arc(p.x+6,p.y-4,4,0,Math.PI*2);ctx.fill()}text('P1 '+state.score1,120,40,22,'#4de7ff');text('P2 '+state.score2,780,40,22,'#ff68ae');if(state.over)text(state.winner+' WINS! · RESTART',450,260,28);}
 function drawCoop(){ctx.fillStyle='#ffffff08';for(let x=0;x<900;x+=45)ctx.fillRect(x,0,1,506);ctx.fillStyle='#ffe66d';ctx.beginPath();ctx.arc(state.coin.x,state.coin.y,13,0,Math.PI*2);ctx.fill();for(const [p,col] of [[state.p1,'#4de7ff'],[state.p2,'#ff68ae']]){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,19,0,Math.PI*2);ctx.fill()}text('STARS '+state.stars,450,38,24);if(state.over)text('TEAMWORK! YOU COLLECTED 10 STARS',450,260,25);}
-function drawParty(){text(state.phase==='wait'?'WAIT FOR GREEN!':state.phase==='go'?'GO! PRESS YOUR KEY!':state.phase==='result'?state.message:'FALSE START!',450,220,32,state.phase==='go'?'#7dff91':'#fff');text('P1: A',220,390,26,'#4de7ff');text('P2: L',680,390,26,'#ff68ae');}
+function drawParty(){text(state.phase==='wait'?'WAIT FOR GREEN!':state.phase==='go'?'GO! REACT NOW!':state.phase==='result'?state.message:'FALSE START!',450,220,30,state.phase==='go'?'#7dff91':'#fff');text('P1: A',220,390,26,'#4de7ff');text('P2: L',680,390,26,'#ff68ae');}
 function loop(ts=0){if(!running||mode==='classic')return;const dt=Math.min((ts-last)/16.67||1,2);last=ts;update(dt);draw();raf=requestAnimationFrame(loop);}
 function update(d){if(state.over)return;
- if(mode==='pong'){if(keys.w)state.p1-=7*d;if(keys.s)state.p1+=7*d;if(keys.arrowup)state.p2-=7*d;if(keys.arrowdown)state.p2+=7*d;state.p1=Math.max(0,Math.min(428,state.p1));state.p2=Math.max(0,Math.min(428,state.p2));state.x+=state.vx*d;state.y+=state.vy*d;if(state.y<10||state.y>496)state.vy*=-1;if(state.x<55&&state.y>state.p1-6&&state.y<state.p1+84){state.vx=Math.abs(state.vx)*1.04;state.x=55}if(state.x>845&&state.y>state.p2-6&&state.y<state.p2+84){state.vx=-Math.abs(state.vx)*1.04;state.x=845}if(state.x<0){state.score2++;state.x=450;state.y=253;state.vx=5;state.vy=3}if(state.x>900){state.score1++;state.x=450;state.y=253;state.vx=-5;state.vy=-3}if(state.score1>=5||state.score2>=5)state.over=true;}
- if(mode==='race'){state.t+=d;if(state.t>24){state.t=0;state.obstacles.push({x:180+Math.random()*520,y:-40})}state.obstacles.forEach(o=>o.y+=5*d);state.obstacles=state.obstacles.filter(o=>o.y<530);if(keys.a)state.p1-=5*d;if(keys.d)state.p1+=5*d;if(keys.arrowleft)state.p2-=5*d;if(keys.arrowright)state.p2+=5*d;state.p1=Math.max(180,Math.min(420,state.p1));state.p2=Math.max(480,Math.min(720,state.p2));for(const o of state.obstacles){if(Math.abs(o.x+22-state.p1)<35&&o.y>395&&o.y<480)state.life1++;if(Math.abs(o.x+22-state.p2)<35&&o.y>395&&o.y<480)state.life2++;}if(state.life1>80||state.life2>80){state.over=true;state.winner=state.life1>state.life2?'PLAYER 2':'PLAYER 1';}}
- if(mode==='arena'){for(const [p,up,down,left,right] of [[state.p1,'w','s','a','d'],[state.p2,'arrowup','arrowdown','arrowleft','arrowright']]){if(keys[up])p.y-=4*d;if(keys[down])p.y+=4*d;if(keys[left])p.x-=4*d;if(keys[right])p.x+=4*d;p.x=Math.max(24,Math.min(876,p.x));p.y=Math.max(24,Math.min(482,p.y));}let dx=state.p1.x-state.p2.x,dy=state.p1.y-state.p2.y,dist=Math.hypot(dx,dy)||1;if(dist<46){state.p1.x+=dx/dist*3;state.p1.y+=dy/dist*3;state.p2.x-=dx/dist*3;state.p2.y-=dy/dist*3;state.score1+=.025;state.score2+=.025}state.t+=d;if(state.t>40){state.t=0;state.score1=Math.floor(state.score1);state.score2=Math.floor(state.score2)}if(state.score1>=3||state.score2>=3){state.over=true;state.winner=state.score1>=3?'PLAYER 1':'PLAYER 2';}}
- if(mode==='coop'){for(const [p,up,down,left,right] of [[state.p1,'w','s','a','d'],[state.p2,'arrowup','arrowdown','arrowleft','arrowright']]){if(keys[up])p.y-=4*d;if(keys[down])p.y+=4*d;if(keys[left])p.x-=4*d;if(keys[right])p.x+=4*d;p.x=Math.max(20,Math.min(880,p.x));p.y=Math.max(20,Math.min(486,p.y));if(Math.hypot(p.x-state.coin.x,p.y-state.coin.y)<30){state.stars++;state.coin={x:40+Math.random()*820,y:40+Math.random()*420};}}if(state.stars>=10)state.over=true;}
- if(mode==='party'){state.wait-=.016*d;if(state.phase==='wait'&&state.wait<=0){state.phase='go';state.start=performance.now()}if(state.phase==='go'){if(keys.a||keys.l){const who=keys.a?'PLAYER 1':'PLAYER 2';state.phase='result';state.message=who+' WINS! Reaction: '+((performance.now()-state.start)/1000).toFixed(2)+'s';}}}
+ if(mode==='pong'){if(isPressed('w'))state.p1-=7*d;if(isPressed('s'))state.p1+=7*d;if(isPressed('arrowup'))state.p2-=7*d;if(isPressed('arrowdown'))state.p2+=7*d;state.p1=Math.max(0,Math.min(428,state.p1));state.p2=Math.max(0,Math.min(428,state.p2));state.x+=state.vx*d;state.y+=state.vy*d;if(state.y<10||state.y>496)state.vy*=-1;if(state.x<55&&state.y>state.p1-6&&state.y<state.p1+84){state.vx=Math.abs(state.vx)*1.04;state.x=55}if(state.x>845&&state.y>state.p2-6&&state.y<state.p2+84){state.vx=-Math.abs(state.vx)*1.04;state.x=845}if(state.x<0){state.score2++;state.x=450;state.y=253;state.vx=5;state.vy=3}if(state.x>900){state.score1++;state.x=450;state.y=253;state.vx=-5;state.vy=-3}if(state.score1>=5||state.score2>=5)state.over=true;}
+ if(mode==='race'){state.t+=d;if(state.t>24){state.t=0;state.obstacles.push({x:180+Math.random()*520,y:-40})}state.obstacles.forEach(o=>o.y+=5*d);state.obstacles=state.obstacles.filter(o=>o.y<530);if(isPressed('a'))state.p1-=5*d;if(isPressed('d'))state.p1+=5*d;if(isPressed('arrowleft'))state.p2-=5*d;if(isPressed('arrowright'))state.p2+=5*d;state.p1=Math.max(180,Math.min(420,state.p1));state.p2=Math.max(480,Math.min(720,state.p2));for(const o of state.obstacles){if(Math.abs(o.x+22-state.p1)<35&&o.y>395&&o.y<480)state.life1++;if(Math.abs(o.x+22-state.p2)<35&&o.y>395&&o.y<480)state.life2++;}if(state.life1>80||state.life2>80){state.over=true;state.winner=state.life1>state.life2?'PLAYER 2':'PLAYER 1';}}
+ if(mode==='arena'){for(const [p,up,down,left,right] of [[state.p1,'w','s','a','d'],[state.p2,'arrowup','arrowdown','arrowleft','arrowright']]){if(isPressed(up))p.y-=4*d;if(isPressed(down))p.y+=4*d;if(isPressed(left))p.x-=4*d;if(isPressed(right))p.x+=4*d;p.x=Math.max(24,Math.min(876,p.x));p.y=Math.max(24,Math.min(482,p.y));}let dx=state.p1.x-state.p2.x,dy=state.p1.y-state.p2.y,dist=Math.hypot(dx,dy)||1;if(dist<46){state.p1.x+=dx/dist*3;state.p1.y+=dy/dist*3;state.p2.x-=dx/dist*3;state.p2.y-=dy/dist*3;state.score1+=.025;state.score2+=.025}state.t+=d;if(state.t>40){state.t=0;state.score1=Math.floor(state.score1);state.score2=Math.floor(state.score2)}if(state.score1>=3||state.score2>=3){state.over=true;state.winner=state.score1>=3?'PLAYER 1':'PLAYER 2';}}
+ if(mode==='coop'){for(const [p,up,down,left,right] of [[state.p1,'w','s','a','d'],[state.p2,'arrowup','arrowdown','arrowleft','arrowright']]){if(isPressed(up))p.y-=4*d;if(isPressed(down))p.y+=4*d;if(isPressed(left))p.x-=4*d;if(isPressed(right))p.x+=4*d;p.x=Math.max(20,Math.min(880,p.x));p.y=Math.max(20,Math.min(486,p.y));if(Math.hypot(p.x-state.coin.x,p.y-state.coin.y)<30){state.stars++;state.coin={x:40+Math.random()*820,y:40+Math.random()*420};}}if(state.stars>=10)state.over=true;}
+ if(mode==='party'&&state.phase==='wait'){
+  state.wait-=.016*d;
+  if(state.wait<=0){state.phase='go';state.start=performance.now();drawPartyStatus();}
+ }
 }
-function drawClassic(){ctx.clearRect(0,0,900,506);ctx.fillStyle='#101b2d';ctx.fillRect(0,0,900,506);for(let i=1;i<3;i++){ctx.strokeStyle='#53647b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(i*300,70);ctx.lineTo(i*300,436);ctx.moveTo(150, i*122+39);ctx.lineTo(750,i*122+39);ctx.stroke()}state.cells.forEach((v,i)=>{if(!v)return;const x=(i%3)*300+150,y=Math.floor(i/3)*122+100;text(v,x,y,72,v==='X'?'#4de7ff':'#ff68ae')});const win=winner(state.cells);if(win||state.cells.every(Boolean))text(win?(win==='X'?'PLAYER 1 WINS!':'PLAYER 2 WINS!'):'DRAW!',450,34,22);else text((state.turn==='X'?'PLAYER 1':'PLAYER 2')+' TURN',450,34,20);}
+function drawClassic(){
+ const {left,top,cellWidth,cellHeight}=classicBoard,right=left+3*cellWidth,bottom=top+3*cellHeight;
+ ctx.clearRect(0,0,900,506);ctx.fillStyle='#101b2d';ctx.fillRect(0,0,900,506);
+ ctx.strokeStyle='#53647b';ctx.lineWidth=5;ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);
+ for(let i=1;i<3;i++){
+  ctx.moveTo(left+i*cellWidth,top);ctx.lineTo(left+i*cellWidth,bottom);
+  ctx.moveTo(left,top+i*cellHeight);ctx.lineTo(right,top+i*cellHeight);
+ }
+ ctx.stroke();
+ state.cells.forEach((v,i)=>{
+  if(v)text(v,left+(i%3+.5)*cellWidth,top+(Math.floor(i/3)+.5)*cellHeight+25,72,v==='X'?'#4de7ff':'#ff68ae');
+ });
+ const win=winner(state.cells);
+ if(win||state.cells.every(Boolean))text(win?(win==='X'?'PLAYER 1 WINS!':'PLAYER 2 WINS!'):'DRAW!',450,34,22);
+ else text((state.turn==='X'?'PLAYER 1':'PLAYER 2')+' TURN',450,34,20);
+}
 function winner(a){for(const [x,y,z] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(a[x]&&a[x]===a[y]&&a[x]===a[z])return a[x];return null}
 function playCell(i){if(mode!=='classic'||state.cells[i]||winner(state.cells)||state.cells.every(Boolean))return;state.cells[i]=state.turn;state.turn=state.turn==='X'?'O':'X';drawClassic();}
-canvas.addEventListener('click',e=>{if(mode!=='classic')return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*900,y=(e.clientY-r.top)/r.height*506;const col=Math.floor(x/300),row=Math.floor((y-70)/122);if(col>=0&&col<3&&row>=0&&row<3)playCell(row*3+col);});
-function bindTouch(id,code){const b=document.getElementById(id);const down=e=>{e.preventDefault();keys[code]=true},up=e=>{e.preventDefault();keys[code]=false};b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,up));}bindTouch('p1-touch','w');bindTouch('p2-touch','arrowup');
+canvas.addEventListener('click',e=>{
+ if(!running||mode!=='classic')return;
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*canvas.width,y=(e.clientY-r.top)/r.height*canvas.height;
+ const {left,top,cellWidth,cellHeight}=classicBoard;
+ const col=Math.floor((x-left)/cellWidth),row=Math.floor((y-top)/cellHeight);
+ if(col>=0&&col<3&&row>=0&&row<3)playCell(row*3+col);
+});
 </script>
 </body>
 </html>
