@@ -9,10 +9,10 @@ const controls={
  dpad:[["up","left","down","right"],[["w","a","s","d"],["arrowup","arrowleft","arrowdown","arrowright"]]]
 };
 const keyboard=new Set(),pointers=new Map();
-let mode="",running=false,raf=0,last=0,state={},extra=null,opener=null,previousOverflow="";
+let mode="",running=false,raf=0,last=0,state={},extra=null,gem=null,opener=null,previousOverflow="";
 const classicBoard={left:240,top:60,size:140};
 const fourBoard={left:205,top:63,size:70};
-const turnBased=()=>mode==="classic"||mode==="four";
+const turnBased=()=>mode==="classic"||mode==="four"||mode==="gems";
 function held(key){return keyboard.has(key)||[...pointers.values()].some(p=>p.key===key)}
 function resetInputs(){
  keyboard.clear();pointers.clear();touch.querySelectorAll(".is-pressed").forEach(b=>b.classList.remove("is-pressed"));
@@ -52,6 +52,7 @@ function renderControls(){
 function launchGame(g,origin){
  if(!g||modal.open)return;
  opener=origin||null;mode=g.id;
+ canvas.hidden=mode==="gems";$("gem-board").hidden=mode!=="gems";
  $("game-name").textContent=g.name;
  $("game-subtitle").textContent=g.cat+" · "+g.label;
  $("game-instructions").textContent=g.help;
@@ -61,7 +62,7 @@ function launchGame(g,origin){
 }
 function closeGame(){if(modal.open)modal.close()}
 modal.addEventListener("close",()=>{
- running=false;resetInputs();cancelAnimationFrame(raf);document.body.style.overflow=previousOverflow;
+ running=false;resetInputs();cancelAnimationFrame(raf);gem?.destroy();gem=null;document.body.style.overflow=previousOverflow;
  if(opener?.isConnected)opener.focus({preventScroll:true});else $("catalog").focus({preventScroll:true});
 });
 $("close-game").addEventListener("click",closeGame);
@@ -71,6 +72,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){resetInput
 document.addEventListener("keydown",e=>{
  if(!running||!modal.open)return;
  const k=e.key.toLowerCase();
+ if(mode==="gems")return;
  if(k.startsWith("arrow"))e.preventDefault();
  if(mode==="party"){if(!e.repeat&&(k==="a"||k==="l"))react(k==="a"?1:2);return}
  if(turnBased()){
@@ -92,7 +94,7 @@ canvas.addEventListener("click",e=>{
  }
 });
 function resetGame(){
- cancelAnimationFrame(raf);resetInputs();running=true;last=0;extra=null;
+ cancelAnimationFrame(raf);resetInputs();running=true;last=0;extra=null;gem?.destroy();gem=null;
  state={over:false,elapsed:0,score:[0,0],message:""};
  if(mode==="pong")Object.assign(state,{p:[253,253],ball:{x:450,y:253,vx:6,vy:3.5},pause:42});
  if(mode==="race")Object.assign(state,{p:[308,592],hits:[0,0],flash:[0,0],obstacles:[],spawn:61});
@@ -102,12 +104,17 @@ function resetGame(){
  if(mode==="classic")Object.assign(state,{cells:Array(9).fill(0),turn:1,line:[]});
  if(mode==="four")Object.assign(state,{cells:Array.from({length:6},()=>Array(7).fill(0)),turn:1,line:[]});
  if(mode==="relay"||mode==="hockey")extra=window.ExtraGames.create(mode,ctx);
- announce();draw();
+ if(mode==="photon")extra=window.PhotonTrails.create(ctx);
+ if(mode==="comet")extra=window.CometCouriers.create(ctx);
+ if(mode==="gems")gem=window.GemMatch.create($("gem-board"),()=>{if(gem)announce()});
+ announce();if(!gem)draw();
  if(!turnBased())raf=requestAnimationFrame(loop);
 }
 function announce(){
  let display="";
- if(extra){
+ if(gem)display=gem.status();
+ else if(extra?.status)display=extra.status();
+ else if(extra){
   const x=extra.state;
   if(mode==="relay")display=x.won?"Both players reached the flag!":x.people.filter(p=>p.atGoal).length+" / 2 players at the flag";
   else if(mode==="hockey")display=x.winner?"Player "+x.winner+" wins!":"P1 "+x.score[0]+" · P2 "+x.score[1]+" · First to 5";
@@ -130,7 +137,7 @@ function loop(t){
  if(!running||!modal.open)return;
  const d=last?Math.min(Math.max((t-last)/16.6667,0),2):1;last=t;
  if(extra){extra.update(d,held);extra.draw()}else{update(d);draw()}
- announce();if(!(state.over||extra?.state.won||extra?.state.winner))raf=requestAnimationFrame(loop);
+ announce();if(!(state.over||extra?.state.won||extra?.state.winner||extra?.state.win||(mode==="comet"&&extra?.state.result)))raf=requestAnimationFrame(loop);
 }
 const cap=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 const players=[["w","a","s","d"],["arrowup","arrowleft","arrowdown","arrowright"]];
@@ -260,7 +267,7 @@ function draw(){
  if(state.over&&!turnBased()&&mode!=="party")banner(state.message);
 }
 function drawPong(){
- background("#142944","#303b76");round(16,16,868,474,19,"#273a66");
+ background("#133163","#662879");round(16,16,868,474,19,"#273a66");
  for(let y=26;y<480;y+=26)stroke(450,y,450,y+11,"#accdf66e",3);
  disc(450,253,73,"#2d4673");
  state.p.forEach((y,i)=>{const x=i?844:38,c=i?PINK:BLUE;round(x-4,y-52,29,104,13,c+"4a");round(x,y-49,20,98,9,c)});
@@ -276,7 +283,7 @@ function car(x,y,color,damage=false){
  round(x-12,y-24,24,6,2,"#e8f8ff");round(x-12,y+20,8,4,1,"#ed436c");round(x+4,y+20,8,4,1,"#ed436c");
 }
 function drawRace(){
- background("#181a39","#442954");
+ background("#151643","#632667");
  for(let side=0;side<2;side++){
   const x=side?481:201;
   round(x,8,219,490,14,"#2c3556");round(x,8,5,490,2,side?PINK:BLUE);round(x+214,8,5,490,2,side?PINK:BLUE);
@@ -287,7 +294,7 @@ function drawRace(){
  chip("P1  "+Math.max(0,3-state.hits[0])+" / 3",308,37,BLUE);chip("P2  "+Math.max(0,3-state.hits[1])+" / 3",592,37,PINK);
 }
 function drawArena(){
- background("#1a1c40","#4e315f");
+ background("#1f174e","#632765");
  disc(450,255,184,"#51396e");disc(450,255,172,"#2d365d");disc(450,255,124,"#384579");disc(450,255,79,"#41538c");
  ctx.beginPath();ctx.arc(450,255,181,0,2*Math.PI);ctx.setLineDash([9,7]);ctx.strokeStyle=LIME;ctx.lineWidth=3;ctx.stroke();ctx.setLineDash([]);
  state.p.forEach((p,i)=>{const c=i?PINK:BLUE;disc(p.x+3,p.y+7,30,"#101e40");disc(p.x,p.y,28,c);disc(p.x-6,p.y-7,11,"#f5f9ff9c");disc(p.x+6,p.y-2,10,i?"#60274e":"#275981")});

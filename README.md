@@ -22,3 +22,7 @@ Open <http://localhost:8000>. There are no external dependencies at runtime. Clo
 - `catalog.js`: game list, genre filtering and search.
 - `arcade.js` / `extra-games.js`: keyboard and touch input, canvas games, restarts and game rules.
 - `assets/`: independently drawn covers and site icon.
+
+**New games:** Photon Trails is a first-to-three light-cycle duel; both players steer with WASD/arrows or their touch pads. Comet Couriers is a 60-second co-op delivery game with meteor warnings. Gem Match is a sixteen-card memory duel for touch, mouse or arrow keys and Enter.
+
+Run the catalogue and controls regression: `python -m http.server 8769` and, in a separate shell with Python Playwright and Chromium installed, `python tests/arcade-smoke.py`. The suite includes keyboard, real browser multi-touch at 320px wide, and landscape.

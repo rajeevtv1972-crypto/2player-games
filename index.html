@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111625">
+<meta name="theme-color" content="#100d25">
 <meta name="description" content="Play free original two-player games on one device. Race, duel, team up, or play a board game with keyboard or touch.">
 <link rel="canonical" href="https://2player-games.pages.dev/">
 <link rel="icon" href="/assets/gamepad.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/arcade.css?v=2">
-<script src="/catalog.js?v=2" defer></script>
-<script src="/extra-games.js?v=2" defer></script>
-<script src="/arcade.js?v=2" defer></script>
+<link rel="stylesheet" href="/arcade.css?v=3">
+<script src="/catalog.js?v=3" defer></script>
+<script src="/extra-games.js?v=3" defer></script>
+<script src="/photon-trails.js?v=3" defer></script>
+<script src="/comet-couriers.js?v=3" defer></script>
+<script src="/gem-match.js?v=3" defer></script>
+<script src="/arcade.js?v=3" defer></script>
 <title>PlayTogether | Free Two-Player Arcade Games</title>
 </head>
 <body>
@@ -28,13 +31,13 @@
       <div class="hero-copy">
         <p class="eyebrow"><span></span> THE PLAYTOGETHER ARCADE</p>
         <h1 id="headline">Grab a friend.<br><em>Pick a game.</em></h1>
-        <p>Go head-to-head or team up in original two-player games. One screen, no downloads.</p>
-        <div class="hero-actions"><a class="primary" href="#catalog">Browse games <span aria-hidden="true">↓</span></a><button class="ghost" id="random-game" type="button">Surprise me <span aria-hidden="true">✦</span></button></div>
+        <p>Outrun a rival, fly a rescue mission, or turn one screen into a two-player arcade. Free to play, no downloads.</p>
+        <div class="hero-actions"><a class="primary" href="#catalog">Browse games</a><button class="ghost" id="random-game" type="button">Surprise me <span aria-hidden="true">✦</span></button></div>
       </div>
-      <button class="hero-feature" id="hero-game" type="button" aria-label="Play Rooftop Relay">
-        <img src="/assets/relay.svg" alt="" width="640" height="400" fetchpriority="high">
-        <span class="feature-kicker"><span></span> FEATURED · CO-OP</span>
-        <span class="feature-caption"><span><strong>Rooftop Relay</strong><small>Jump the skyline together</small></span><span class="play-orb" aria-hidden="true"></span></span>
+      <button class="hero-feature" id="hero-game" type="button" aria-label="Play Photon Trails">
+        <img src="/assets/photon.svg?v=3" alt="" width="640" height="400" fetchpriority="high">
+        <span class="feature-kicker"><span></span> NEW · ARCADE DUEL</span>
+        <span class="feature-caption"><span><strong>Photon Trails</strong><small>Cut off your rival’s light cycle</small></span><span class="play-orb" aria-hidden="true"></span></span>
       </button>
     </section>
     <section id="catalog" aria-labelledby="catalog-title" tabindex="-1">
@@ -55,7 +58,7 @@
   <div class="game-top"><div><p class="eyebrow" id="game-subtitle">LOCAL ARCADE</p><h2 id="game-name">Game</h2></div>
    <div class="game-actions"><button type="button" id="restart-game" aria-label="Restart game" title="Restart game">↻<span> Restart</span></button><button type="button" id="close-game" aria-label="Close game" title="Close game" autofocus>×</button></div></div>
   <p class="instructions" id="game-instructions"></p>
-  <div class="game-stage"><canvas id="game-canvas" width="900" height="506" aria-label="Game board"></canvas></div>
+  <div class="game-stage" id="game-stage"><canvas id="game-canvas" width="900" height="506" aria-label="Game board"></canvas><div id="gem-board" hidden></div></div>
   <p class="party-status" id="party-status" role="status" hidden></p>
   <div class="touch-controls" id="touch-controls" hidden></div>
   <noscript>Enable JavaScript to play.</noscript>

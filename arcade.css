@@ -146,3 +146,47 @@ h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.047em;line-height:1.06;margin
  .party-status{grid-column:1;grid-row:4}
  .touch-controls{grid-column:2;grid-row:3/5}
 }
+
+/* Electric cabinet artwork, with an accent carried from cover to card. */
+:root{--back:#100d25;--panel:#1d1738;--line:#3b2d59;--lime:#cbff74;--ice:#55f2e5;--rose:#ff80bc}
+body{background:radial-gradient(ellipse at 76% 4%,#382064 0,transparent 47rem),radial-gradient(ellipse at 4% 26%,#1b2a57,transparent 42rem),var(--back)}
+.site-header{background:#120e29f5;border-color:#483662}
+.brand span span{color:#d2ff76}
+.search input{background:#231b3c;border-color:#55456d}
+.hero{position:relative;background:radial-gradient(ellipse at 0 100%,#382051,transparent 66%),linear-gradient(126deg,#1d2146,#27194b 70%,#31134e);border-color:#684a95;box-shadow:0 19px 60px #0b0623a0,inset 0 1px #dc9cff30}
+.hero-copy{position:relative}
+.hero-copy h1 em{background:linear-gradient(106deg,#d8ff69 5%,#7cf9af 75%,#6ff5db);color:#caff89;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-copy h1{color:#fff6ff}
+.hero-feature{border-color:#906cf1;background:#21174b;box-shadow:0 0 32px #ab54ff27}
+.hero-feature::after{background:linear-gradient(transparent 36%,#170b30e8)}
+.feature-kicker{border-color:#9073ae;background:#1e1032ef}
+.filter-pill{border-color:#56416d}
+.filter-pill[data-filter="New"]:not([aria-pressed="true"]){border-color:#c083f0;color:#ecd2ff}
+.ghost{background:#34264b;border-color:#715b91}
+.ghost:hover{background:#443261}
+.game-card{--accent:#bb91ff;--shade:#2c2150;display:flex;flex-direction:column;background:linear-gradient(146deg,var(--shade),#1a1431 78%);border-color:#56416b}
+.game-card[data-tone="acid"]{--accent:#d4ff68;--shade:#263352}
+.game-card[data-tone="candy"]{--accent:#ff8dd0;--shade:#48234d}
+.game-card[data-tone="mint"]{--accent:#62ffdf;--shade:#193d51}
+.game-card[data-tone="sun"]{--accent:#ffc768;--shade:#493045}
+.game-card:hover{border-color:var(--accent);box-shadow:0 7px 20px #0a061ccc}
+.game-art{width:100%;border-bottom:2px solid var(--accent)}
+.game-tag{border-color:var(--accent);color:var(--accent);background:#170e30ee}
+.game-card-copy{width:100%;flex:1;grid-template-rows:auto 1fr;align-content:start}
+.game-meta{align-self:start}
+.card-play{color:var(--accent)}
+.guide{background:linear-gradient(135deg,#26254d,#231735)}
+.game-modal{background:#1e1639;border-color:#6f548c}
+.game-actions button{background:#32264d;border-color:#755e91}
+.game-stage{border-color:#644b84}
+#gem-board{width:100%;padding:clamp(10px,2.5vmin,21px);background:radial-gradient(ellipse at 18% 14%,#5b2c80,#291b56 57%,#1d1243)}
+.gem-grid{display:grid;width:min(100%,390px);margin-inline:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.6vw,11px)}
+.gem-card{height:auto;min-height:44px;min-width:0;aspect-ratio:1.17;border:1px solid #b88af6;border-radius:clamp(6px,1.7vw,12px);display:grid;place-items:center;background:linear-gradient(150deg,#6d3991,#38266a);box-shadow:inset 0 1px #e2b2ff52;color:#f4c7ff;font-size:clamp(20px,5vw,36px);font-weight:900;line-height:1;touch-action:manipulation}
+.gem-card[data-face="down"]:hover{background:#7845a4}
+.gem-card[data-face="up"],.gem-card[data-face="matched"]{background:#231447}
+.gem-card[data-owner="1"]{border:2px solid #66f7e7;box-shadow:inset 0 0 14px #66f7e73d}
+.gem-card[data-owner="2"]{border:2px dashed #ff8dcb;box-shadow:inset 0 0 14px #ff8dcb41}
+.gem-card svg{width:55%;max-width:49px;display:block;filter:drop-shadow(0 2px 5px #ffffff46)}
+@media(max-width:650px){.game-tag{font-size:9px;top:5px;left:5px;padding:3px 5px}.hero-copy>p:not(.eyebrow){font-size:14px}}
+@media(orientation:landscape) and (max-height:560px){.gem-grid{width:min(100%,max(212px,calc((100dvh - 150px) * 1.16)))}}
+@media(forced-colors:active){.hero-copy h1 em{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText}}
