@@ -198,3 +198,5 @@ body{background:radial-gradient(ellipse at 76% 4%,#382064 0,transparent 47rem),r
 .touch-solo .touch-pad.touch-row{width:min(100%,245px)}
 .touch-solo .touch-pad button{min-height:48px}
 @media (orientation:landscape) and (max-height:560px){.touch-solo .touch-pad.touch-row{width:100%}.touch-solo .touch-pad button{min-height:42px}}
+
+#game-canvas:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}

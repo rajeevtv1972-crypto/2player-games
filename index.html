@@ -7,7 +7,7 @@
 <meta name="description" content="Play free original solo and two-player games. Race, duel, team up or chase a high score with keyboard or touch.">
 <link rel="canonical" href="https://2player-games.pages.dev/">
 <link rel="icon" href="/assets/gamepad.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/arcade.css?v=4">
+<link rel="stylesheet" href="/arcade.css?v=5">
 <script src="/catalog.js?v=4" defer></script>
 <script src="/extra-games.js?v=4" defer></script>
 <script src="/photon-trails.js?v=4" defer></script>
@@ -15,7 +15,7 @@
 <script src="/gem-match.js?v=4" defer></script>
 <script src="/solo-games.js?v=4" defer></script>
 <script src="/pulse-runner.js?v=4" defer></script>
-<script src="/arcade.js?v=4" defer></script>
+<script src="/arcade.js?v=5" defer></script>
 <title>PlayTogether | Free Solo &amp; Two-Player Arcade Games</title>
 </head>
 <body>
@@ -60,7 +60,7 @@
   <div class="game-top"><div><p class="eyebrow" id="game-subtitle">LOCAL ARCADE</p><h2 id="game-name">Game</h2></div>
    <div class="game-actions"><button type="button" id="restart-game" aria-label="Restart game" title="Restart game">↻<span> Restart</span></button><button type="button" id="close-game" aria-label="Close game" title="Close game" autofocus>×</button></div></div>
   <p class="instructions" id="game-instructions"></p>
-  <div class="game-stage" id="game-stage"><canvas id="game-canvas" width="900" height="506" aria-label="Game board"></canvas><div id="gem-board" hidden></div></div>
+  <div class="game-stage" id="game-stage"><canvas id="game-canvas" tabindex="-1" width="900" height="506" aria-label="Game board"></canvas><div id="gem-board" hidden></div></div>
   <p class="party-status" id="party-status" role="status" hidden></p>
   <div class="touch-controls" id="touch-controls" hidden></div>
   <noscript>Enable JavaScript to play.</noscript>

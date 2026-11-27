@@ -15,6 +15,7 @@ const keyboard=new Set(),pointers=new Map(),tapKeys=new Set();
 let mode="",running=false,raf=0,last=0,state={},extra=null,gem=null,opener=null,previousOverflow="";
 const classicBoard={left:240,top:60,size:140};
 const fourBoard={left:205,top:63,size:70};
+const soloMode=()=>["pulse","stack","prism"].includes(mode);
 const turnBased=()=>mode==="classic"||mode==="four"||mode==="gems";
 function held(key){return keyboard.has(key)||tapKeys.has(key)||[...pointers.values()].some(p=>p.key===key)}
 function resetInputs(){
@@ -27,7 +28,7 @@ function release(id){
  if(![...pointers.values()].some(x=>x.button===p.button))p.button.classList.remove("is-pressed");
 }
 function renderControls(){
- touch.replaceChildren();touch.hidden=turnBased();touch.classList.toggle("touch-solo",["pulse","stack","prism"].includes(mode));status.hidden=false;
+ touch.replaceChildren();touch.hidden=turnBased();touch.classList.toggle("touch-solo",soloMode());status.hidden=false;
  status.setAttribute("aria-live",turnBased()||mode==="party"?"polite":"off");
  if(turnBased())return;
  const [dirs,players]=controls[mode]||controls.dpad;
@@ -62,7 +63,7 @@ function launchGame(g,origin){
  $("game-instructions").textContent=g.help;
  canvas.setAttribute("aria-label",g.name+" game board");
  previousOverflow=document.body.style.overflow;document.body.style.overflow="hidden";
- modal.showModal();renderControls();resetGame();$("close-game").focus({preventScroll:true});
+ modal.showModal();renderControls();resetGame();(soloMode()?canvas:$("close-game")).focus({preventScroll:true});
 }
 function closeGame(){if(modal.open)modal.close()}
 modal.addEventListener("close",()=>{
@@ -70,14 +71,16 @@ modal.addEventListener("close",()=>{
  if(opener?.isConnected)opener.focus({preventScroll:true});else $("catalog").focus({preventScroll:true});
 });
 $("close-game").addEventListener("click",closeGame);
-$("restart-game").addEventListener("click",()=>{if(modal.open)resetGame()});
+$("restart-game").addEventListener("click",()=>{if(!modal.open)return;resetGame();if(soloMode())canvas.focus({preventScroll:true})});
 window.addEventListener("blur",resetInputs);
 document.addEventListener("visibilitychange",()=>{if(document.hidden){resetInputs();last=0}});
 document.addEventListener("keydown",e=>{
  if(!running||!modal.open)return;
  const k=e.key===" "?"space":e.key.toLowerCase();
  if(mode==="gems")return;
- if(k.startsWith("arrow")||k==="space"&&["pulse","stack","prism"].includes(mode))e.preventDefault();
+ // Space activates the focused button; otherwise it controls the solo game.
+ if(k==="space"&&soloMode()&&e.target.closest?.("button"))return;
+ if(k.startsWith("arrow")||k==="space"&&soloMode())e.preventDefault();
  if(!e.repeat&&["pulse","stack"].includes(mode)&&["space","w","arrowup"].includes(k))tapKeys.add(k);
  if(mode==="party"){if(!e.repeat&&(k==="a"||k==="l"))react(k==="a"?1:2);return}
  if(turnBased()){
